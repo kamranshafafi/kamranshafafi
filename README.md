@@ -6,7 +6,9 @@ Technical Program Lead at INESC TEC, working at the intersection of strategic pr
 
 ## Portfolio
 
-[Explore my interactive portfolio](https://kamranshafafi.github.io/kamranshafafi/) (GitHub Pages hosting required) · [Website source](https://github.com/kamranshafafi/kamranshafafi/blob/main/docs/index.html)
+[Explore my interactive portfolio](https://kamranshafafi.github.io/kamranshafafi/) 
+
+[Website source](https://github.com/kamranshafafi/kamranshafafi/blob/main/docs/index.html)
 
 ## Leadership experience
 
