@@ -38,6 +38,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #b87d20;outline-offset:3p
 [hidden]{display:none!important}
 footer{border-top:1px solid #dce3e9;margin-top:40px;padding:24px 0;color:#516377;font-size:15px}
 .pill{display:inline-block;background:#e7eef2;border-radius:6px;padding:3px 9px;font-size:13px;margin:0 6px 6px 0}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid #aebec8;border-radius:8px;font:inherit;background:#fbfcfd;color:#17283b}
+input:focus,textarea:focus{outline:3px solid #b87d20;outline-offset:1px;border-color:#08776c}
+textarea{resize:vertical}
+button.primary{margin-top:16px;background:#10263b;color:white;border-color:#10263b;padding:11px 20px;border-radius:8px;font-weight:600}
+button.primary:hover{background:#08665f;border-color:#08665f}
+#formNote{margin-top:10px}
 @media(max-width:640px){.hero img{width:130px;height:130px}header{padding:32px 0}}
 </style>
 </head>
@@ -132,32 +139,32 @@ footer{border-top:1px solid #dce3e9;margin-top:40px;padding:24px 0;color:#516377
     </article>
 
     <article class="card item" data-group="d" data-kind="robotics ai">
-      <div class="eyebrow">Programme · 15 partners</div>
-      <h3>HURRICANE — robots and real-time awareness for disaster response</h3>
+      <div class="eyebrow">Data-driven programme · 15 partners</div>
+      <h3>Robotics and real-time situational awareness for disaster response</h3>
       <p>Ground and aerial robots working together in hazardous environments, combined with enhanced vision, multi-technology communications and laser-based charging into one real-time situational awareness infrastructure, with data-driven optimisation models and an API first responders can actually use.</p>
-      <p>Three pilots: peri-urban Corsica, the Alps, and wildfires in Andalusia. The programme targets a 60% reduction in operation time and a 95% reduction in false positives.</p>
+      <p>Validated across three field pilots in different terrain — peri-urban, mountain and wildfire. The programme targets a 60% reduction in operation time and a 95% reduction in false positives from sensor readings.</p>
       <p class="tech">UGV–UAV cooperation · computer vision · resilient communications · €4.0M</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="robotics">
-      <div class="eyebrow">Programme · 20 partners, 12 countries</div>
-      <h3>ResponDrone — a drone fleet one pilot can run</h3>
+      <div class="eyebrow">Data-driven programme · 20 partners, 12 countries</div>
+      <h3>A drone fleet one pilot can run</h3>
       <p>Today each drone needs its own pilot, which puts a hard ceiling on what a response team can do. ResponDrone built an integrated platform letting a single pilot operate a fleet on multiple synchronised missions, delivering situational awareness and communication services to first responders.</p>
       <p>The platform moves drone control out of the hands of the people working the incident, so operational managers can make mission decisions instead. Measured on total mission time, cost and effectiveness, not deployment time alone.</p>
       <p class="tech">Multi-UAS operations · search and rescue · forest fire response · €8M</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Programme · 35 organisations</div>
-      <h3>NEXUS — a 5G cell you can put in a boat</h3>
-      <p>The Port of Sines runs a private 5G network that does not reach the whole port, leaving areas with weak signal or none. We demonstrated a mobile 5G cell — effectively a portable base station that can be mounted in a car, a boat or a robot — to extend coverage where the fixed infrastructure does not reach.</p>
-      <p>Built on an open architecture, O-RAN, within a national programme on green and digital transition for transport and logistics.</p>
+      <div class="eyebrow">Data-driven programme · 35 organisations</div>
+      <h3>Portable connectivity for port logistics</h3>
+      <p>A major port runs a private 5G network that does not reach its whole area, leaving zones with weak signal or none. We demonstrated a mobile 5G cell — effectively a portable base station that can be mounted in a car, a boat or a robot — to extend coverage where the fixed infrastructure does not reach.</p>
+      <p>Built on an open architecture, O-RAN, within a national programme on digital transition for transport and logistics.</p>
       <p class="tech">O-RAN · private 5G · port logistics</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="robotics ai">
-      <div class="eyebrow">Programme · INESC TEC-led</div>
-      <h3>CONVERGE — radio and computer vision, together</h3>
+      <div class="eyebrow">Data-driven programme</div>
+      <h3>Sensor fusion: radio and computer vision</h3>
       <p>Radio and vision have been separate fields. At higher frequencies, links depend on line of sight, so cameras can predict when an obstacle is about to break a connection and help build the 3D maps that position estimation needs. Running the other way, radio data makes vision robust against occlusion and poor light.</p>
       <p>The toolset includes vision-assisted antennas and base stations, a radio–vision simulator and a 3D environment modeller, with open datasets for the research community.</p>
       <p class="tech">Integrated sensing and communication · computer vision · 6G · €8.9M</p>
@@ -259,8 +266,29 @@ footer{border-top:1px solid #dce3e9;margin-top:40px;padding:24px 0;color:#516377
 </section>
 
 <section id="contact">
-  <h2>Contact</h2>
-  <p>Porto, Portugal. <a href="mailto:kamranshafafi@gmail.com">kamranshafafi@gmail.com</a> · <a href="https://www.linkedin.com/in/kamranshafafi">LinkedIn</a> · <a href="https://github.com/kamranshafafi">GitHub</a></p>
+  <h2>Get in touch</h2>
+  <p class="intro">A question about any of the work here, or something you are hiring for — send me a note.</p>
+  <div class="grid">
+    <article class="card">
+      <form id="contactForm">
+        <label for="cName">Your name</label>
+        <input id="cName" name="name" type="text" required autocomplete="name">
+        <label for="cEmail">Your email</label>
+        <input id="cEmail" name="email" type="email" required autocomplete="email">
+        <label for="cMsg">Message</label>
+        <textarea id="cMsg" name="message" rows="5" required></textarea>
+        <button type="submit" class="primary">Send message</button>
+        <p class="small" id="formNote">Opens in your email client so you keep a copy of what you sent.</p>
+      </form>
+    </article>
+    <article class="card">
+      <h3>Direct</h3>
+      <p><a href="mailto:kamranshafafi@gmail.com">kamranshafafi@gmail.com</a></p>
+      <p><a href="https://www.linkedin.com/in/kamranshafafi">linkedin.com/in/kamranshafafi</a></p>
+      <p><a href="https://github.com/kamranshafafi">github.com/kamranshafafi</a></p>
+      <p class="tech">Porto, Portugal · usually replies within a day</p>
+    </article>
+  </div>
 </section>
 
 <footer>Kamran Shafafi — Porto, Portugal</footer>
@@ -274,6 +302,15 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
     p.hidden = b.dataset.filter!=='all' && !p.dataset.kind.split(' ').includes(b.dataset.filter);
   });
 }));
+
+var f=document.getElementById('contactForm');
+if(f){f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=f.name.value.trim(), m=f.message.value.trim(), em=f.email.value.trim();
+  var body='From: '+n+' <'+em+'>'+String.fromCharCode(10,10)+m;
+  window.location.href='mailto:kamranshafafi@gmail.com?subject='+encodeURIComponent('Website message from '+n)+'&body='+encodeURIComponent(body);
+  document.getElementById('formNote').textContent='Your email client should have opened. If nothing happened, write to kamranshafafi@gmail.com directly.';
+});}
 </script>
 </body>
 </html>
