@@ -6,13 +6,11 @@ Technical Program Lead at INESC TEC, working at the intersection of strategic pr
 
 ## Portfolio
 
-[Explore my interactive portfolio](https://kamranshafafi.github.io/kamranshafafi/) 
-
-[Website source](https://github.com/kamranshafafi/kamranshafafi/blob/main/docs/index.html)
+[Explore my interactive portfolio](https://kamranshafafi.github.io/kamranshafafi/) · [Website source](https://github.com/kamranshafafi/kamranshafafi/blob/main/docs/index.html)
 
 ## Leadership experience
 
-Technical Program Lead at INESC TEC (2021–present); previously Head of Product & Data Strategy and Technical Project Manager at TCI. My CV records €5M+ portfolio management, coordination of 30+ partner organizations, and leadership of a department of 173 professionals.
+Technical Program Lead at INESC TEC (2021–present), coordinating four concurrent international programs across 30+ partner organizations in 10+ countries. Previously Head of Product & Data Strategy and Technical Project Manager at TCI, leading a 173-person organization and a €5M+ portfolio.
 
 ## Focus areas
 
@@ -24,25 +22,16 @@ Technical Program Lead at INESC TEC (2021–present); previously Head of Product
 
 ## Selected projects
 
-| Project | Focus |
-| --- | --- |
-| [TAPRA](https://github.com/kamranshafafi/TAPRA) | Data-driven operational decisions, resource allocation, and simulation-based validation |
-| [VTOPA](https://github.com/kamranshafafi/VTOPA) | Applied computer vision integrated with decision optimization |
-| [RLpos-3](https://github.com/kamranshafafi/RLpos-3) | Reinforcement learning, simulation integration, and experimental evaluation |
-| [MLP](https://github.com/kamranshafafi/MLP) | Supervised learning, optimizer comparison, and model evaluation |
-| [EMTAD](https://github.com/kamranshafafi/EMTAD) | Intelligent resource and capacity planning |
-| [TOPA](https://github.com/kamranshafafi/TOPA) | Prescriptive analytics and constrained mathematical optimization |
+| Project | What it does | Methods |
+| --- | --- | --- |
+| [TAPRA](https://github.com/kamranshafafi/TAPRA) | Traffic-aware UAV positioning and radio resource allocation for mobile users in urban networks | Constrained optimization with admission control, DQN baseline, per-seed results, packet-level ns-3 validation |
+| [VTOPA](https://github.com/kamranshafafi/VTOPA) | UAV positioning from satellite imagery, end to end: detect the environment, place the UAV, evaluate throughput | YOLOv8 vehicle detection, building-height estimation, particle swarm optimization under line-of-sight constraints |
+| [RLpos-3](https://github.com/kamranshafafi/RLpos-3) | Framework for developing and validating RL-based obstacle-aware UAV positioning | Deep Q-Network agent trained against an ns-3 simulation through an OpenAI Gym interface, TensorFlow |
+| [EMTAD](https://github.com/kamranshafafi/EMTAD) | Decides how many UAVs are needed and where to place each one in 3D | Coverage-sphere intersection, minimum-cover search, particle search under urban line-of-sight probability |
+| [TOPA](https://github.com/kamranshafafi/TOPA) | Joint traffic- and obstacle-aware UAV positioning | GEKKO constrained optimization, ITU-R 1411 propagation, ns-3 evaluation |
+| [MLP](https://github.com/kamranshafafi/MLP) | Optimizer comparison on Kuzushiji-MNIST character classification | Adam vs SGD across 54 hyperparameter configurations, early stopping, 96.42% best test accuracy |
 
-These projects use wireless networks and autonomous systems as application domains for machine learning, optimization, and data-driven decision-making.
-
-## Selected technical evidence
-
-- MLP: 96.42% best test accuracy reported in the repository README; 54 hyperparameter configurations.
-- TAPRA: per-seed CSV results, ablations, sensitivity studies and packet-level ns-3 validation scripts.
-- VTOPA: satellite imagery, YOLOv8 vehicle detection, interactive mapping and PSO.
-- RLpos-3: DQN training/evaluation, TensorFlow and ns-3 integration.
-
-Research results are repository-reported, not independently reproduced here or claims of commercial deployment. Data and AI governance is an ongoing professional development focus.
+Each repository contains the code, the scenario or configuration files, and the scripts that reproduce the reported figures. The first five accompany peer-reviewed publications and chapters of my Ph.D. thesis (University of Porto); the wireless and autonomous-systems setting is the application domain rather than the subject.
 
 ## Research and publications
 
