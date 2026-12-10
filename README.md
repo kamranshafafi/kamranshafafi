@@ -10,7 +10,7 @@ Technical Program Lead at a European research institute, working at the intersec
 
 ## Leadership experience
 
-Technical Program Lead at a European research institute (2021–present), coordinating four concurrent international programs across 30+ partner organizations in 10+ countries. Previously Head of Product & Data Strategy, then Technical Project Manager, at a national telecommunications operator, leading a 173-person organization and a €5M+ portfolio.
+Technical Program Lead at a European research institute (2021–present), coordinating four concurrent international programs across 30+ partner organizations in 10+ countries. Previously Head of Product & Data Strategy, then Technical Project Manager, at a national telecommunications operator, leading a 173-person organization and a portfolio averaging €5M a year.
 
 ## Focus areas
 
@@ -35,7 +35,7 @@ Each repository contains the code, the scenario or configuration files, and the 
 
 ## Research and publications
 
-[Google Scholar](https://scholar.google.com/citations?user=ftJpHfwAAAAJ&hl=en) · [ORCID](https://orcid.org/0000-0001-6211-7923)
+Peer-reviewed publications in IEEE and Springer journals on applied machine learning, optimization and autonomous systems. Reviewer for IEEE and Elsevier. [Full list](https://scholar.google.com/citations?user=ftJpHfwAAAAJ&hl=en)
 
 ## Connect
 

@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kamran Shafafi — Data, AI and Technology Delivery</title>
 <meta name="description" content="Kamran Shafafi — technology and program leadership, applied AI, data science and data governance. Platform delivery at national scale and production machine learning.">
+<link rel="canonical" href="https://kamranshafafi.github.io/kamranshafafi/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://kamranshafafi.github.io/kamranshafafi/">
+<meta property="og:title" content="Kamran Shafafi — Data, AI and Technology Delivery">
+<meta property="og:description" content="Platform delivery at national scale, production machine learning, and public code: optimization, reinforcement learning and computer vision.">
+<meta property="og:image" content="https://github.com/kamranshafafi.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://github.com/kamranshafafi.png">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#f5f7fa;color:#17283b;font:16px/1.65 system-ui,-apple-system,sans-serif}
@@ -102,7 +110,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
   <div class="grid">
 
     <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Platform · Telecom operator</div>
+      <div class="eyebrow">Platform</div>
       <h3>One billing and customer platform for 33 companies</h3>
       <p>Thirty-three operating companies ran a mix of manual records, scattered databases and systems from different vendors. Customers were duplicated and some were billed twice. We replaced all of it with one platform on a single database, separated by company so each kept its own finances, serving more than 20 million lines across prepaid and postpaid.</p>
       <p>I led the program and owned the platform: a team of over 100, more than three years, migrating company by company. Every migration was proven with control totals and parallel runs before cutover. Delivered ahead of schedule overall, with zero regulatory incidents.</p>
@@ -111,7 +119,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
     </article>
 
     <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Payments · Telecom operator</div>
+      <div class="eyebrow">Payments</div>
       <h3>One integration layer, four payment channels, 20+ banks</h3>
       <p>Customers paid at counters, on the web, at ATMs and in banking apps. Rather than four separate integrations, we built one layer connecting more than twenty banks over a mix of SOAP, REST and daily file transfer. Banks sent a real-time notice per payment plus a daily settlement file.</p>
       <p>An idempotency key stopped any payment being posted twice. Reconciliation matched every bank's file automatically each day, so only exceptions reached a person.</p>
@@ -120,7 +128,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
     </article>
 
     <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Retail operations · Telecom operator</div>
+      <div class="eyebrow">Retail operations</div>
       <h3>Order fulfillment across a national network of centers</h3>
       <p>Equipment sold online and in sales centers had to be fulfilled from somewhere. The system held real-time stock for every center and chose the fulfilling center automatically from stock and the customer's location, then reduced stock and recorded the sale.</p>
       <p>I owned the integration points — payments into the order system, and the billing platform into finance — which is where most of the failures lived: payments taken with no order created, and refunds that had to match an original transaction.</p>
@@ -129,7 +137,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
     </article>
 
     <article class="card item" data-group="d" data-kind="platform ai">
-      <div class="eyebrow">Infrastructure · Telecom operator</div>
+      <div class="eyebrow">Infrastructure</div>
       <h3>Nationwide rollout and operations automation</h3>
       <p>A three-year rollout across more than a thousand sites with a team of 50 to 100, covering access, core transport, data center and site networks. After configuration errors at go-live, we introduced standard templates and staging, which removed a recurring class of failure.</p>
       <p>Alongside it, an automation platform cut manual intervention by 70% through faster site configuration and activation, fewer field visits and quicker fault resolution. A machine-learning model for capacity planning improved planning accuracy by 40%.</p>
@@ -138,7 +146,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
     </article>
 
     <article class="card item" data-group="d" data-kind="ai">
-      <div class="eyebrow">Current · Applied AI</div>
+      <div class="eyebrow">Applied AI</div>
       <h3>An AI pipeline that checks reported progress against evidence</h3>
       <p>Status reporting across thirty organizations consumed days and still missed things. I built a pipeline in Python over commercial and self-hosted language models that reads partner reports, meeting records and correspondence, drafts the weekly status, extracts actions with owners and dates, and flags where reported progress has nothing supporting it.</p>
       <p>It runs with a second model as judge, human review before anything is used, and a fallback when confidence is low. When an upstream model update silently changed output quality, I pinned the version and added an evaluation gate before any future switch. It has caught an item reported on track with no evidence behind it, and an untracked dependency between two organizations.</p>
@@ -260,7 +268,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
   <div class="grid">
     <article class="card">
       <h3>Experience</h3>
-      <p>Technical Program Lead at a European research institute since 2021. Before that, sixteen years at a national telecommunications operator, ending as Head of Product and Data Strategy with a 173-person organization and a €5M+ portfolio.</p>
+      <p>Technical Program Lead at a European research institute since 2021. Before that, sixteen years at a national telecommunications operator, ending as Head of Product and Data Strategy with a 173-person organization and a portfolio averaging €5M a year.</p>
       <p class="tech">Delivery · data platforms · AI in production · governance</p>
     </article>
     <article class="card">
@@ -324,7 +332,9 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 var f=document.getElementById('contactForm');
 if(f){f.addEventListener('submit',function(e){
   e.preventDefault();
-  var n=f.name.value.trim(), m=f.message.value.trim(), em=f.email.value.trim();
+  var n=document.getElementById('cName').value.trim();
+  var em=document.getElementById('cEmail').value.trim();
+  var m=document.getElementById('cMsg').value.trim();
   var body='From: '+n+' <'+em+'>'+String.fromCharCode(10,10)+m;
   window.location.href='mailto:kamranshafafi@gmail.com?subject='+encodeURIComponent('Website message from '+n)+'&body='+encodeURIComponent(body);
   document.getElementById('formNote').textContent='Your email client should have opened. If nothing happened, write to kamranshafafi@gmail.com directly.';
