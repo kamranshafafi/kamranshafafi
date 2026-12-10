@@ -59,6 +59,32 @@ button.primary{margin-top:16px;background:#10263b;color:white;border-color:#1026
 button.primary:hover{background:#08665f;border-color:#08665f}
 #formNote{margin-top:10px}
 @media(max-width:640px){.hero img{width:130px;height:130px}header{padding:32px 0}}
+
+.btn-pdf{display:inline-block;margin-top:18px;background:#08776c;color:#fff;border:0;
+  padding:11px 20px;border-radius:24px;font:inherit;font-weight:600;cursor:pointer}
+.btn-pdf:hover{background:#0a8d80}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important;color:#000!important;font-size:10.5pt}
+  nav,.filters,#contact form,.btn-pdf,footer a{display:none!important}
+  header{background:#fff!important;color:#000!important;padding:0 0 12pt;border-bottom:2pt solid #08776c}
+  header a,header .eyebrow{color:#08776c!important}
+  main,.wrap{padding:0;max-width:none}
+  .hero img{width:110px;height:110px;border-color:#dce3e9}
+  h1{font-size:28pt;margin:4pt 0}
+  h2{font-size:15pt;margin:16pt 0 4pt;break-after:avoid}
+  h3{font-size:11.5pt}
+  .lead{font-size:12pt}
+  .grid{display:block}
+  .card{break-inside:avoid;page-break-inside:avoid;border:1pt solid #c9d4dd;margin:0 0 8pt;padding:10pt}
+  .item[hidden]{display:block!important}   /* print every card, whatever filter is on */
+  .role{background:#f2f6f6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{text-decoration:none;color:#000!important}
+  #projects .card a[href]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#516377}
+  #contact::after{content:"kamranshafafi.github.io/kamranshafafi  ·  kamranshafafi@gmail.com";
+    display:block;font-size:10pt;color:#516377}
+}
 </style>
 </head>
 <body>
@@ -84,6 +110,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <a href="https://www.linkedin.com/in/kamranshafafi">LinkedIn</a> &nbsp;·&nbsp;
       <a href="https://github.com/kamranshafafi">GitHub</a> &nbsp;·&nbsp;
       <a href="mailto:kamranshafafi@gmail.com">Email</a>
+      <div><button type="button" class="btn-pdf" id="pdfBtn">Download as PDF</button></div>
     </div>
   </div>
 </header>
@@ -334,6 +361,12 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
     p.hidden = b.dataset.filter!=='all' && !p.dataset.kind.split(' ').includes(b.dataset.filter);
   });
 }));
+
+var pb=document.getElementById('pdfBtn');
+if(pb){pb.addEventListener('click',function(){
+  document.querySelectorAll('[data-filter="all"]').forEach(function(b){b.click();});
+  window.print();
+});}
 
 var f=document.getElementById('contactForm');
 if(f){f.addEventListener('submit',function(e){
