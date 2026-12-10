@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kamran Shafafi — Data, AI and Technology Delivery</title>
-<meta name="description" content="Kamran Shafafi — technology and programme leadership, applied AI, data science and data governance. Platform delivery at national scale and production machine learning.">
+<meta name="description" content="Kamran Shafafi — technology and program leadership, applied AI, data science and data governance. Platform delivery at national scale and production machine learning.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#f5f7fa;color:#17283b;font:16px/1.65 system-ui,-apple-system,sans-serif}
@@ -29,6 +29,9 @@ header .eyebrow{color:#a7e7dc}
 .card{background:white;border:1px solid #dce3e9;border-radius:12px;padding:24px;display:flex;flex-direction:column}
 .card p{margin:8px 0 14px}
 .tech{font-size:13px;color:#516377;margin-top:auto}
+.method{font-size:13px;color:#2b3f54;margin-top:auto;padding-top:12px;border-top:1px solid #e4eaf0}
+.method b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#08776c;margin-bottom:3px}
+.method+.tech{margin-top:6px}
 .metric{font-size:36px;font-weight:750;line-height:1.2}
 .small{font-size:14px;color:#516377}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
@@ -66,7 +69,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
     <div>
       <div class="eyebrow">Porto, Portugal</div>
       <h1>Kamran Shafafi</h1>
-      <p class="lead">Technology and programme leadership, applied AI, data science and data governance.</p>
+      <p class="lead">Technology and program leadership, applied AI, data science and data governance.</p>
       <p>I lead data and AI work at the point where it has to survive contact with production — and I build and evaluate the systems myself, which is how I know what to ask of the people who do.</p>
       <a href="https://www.linkedin.com/in/kamranshafafi">LinkedIn</a> &nbsp;·&nbsp;
       <a href="https://github.com/kamranshafafi">GitHub</a> &nbsp;·&nbsp;
@@ -81,13 +84,13 @@ button.primary:hover{background:#08665f;border-color:#08665f}
   <div class="grid">
     <div class="card"><div class="metric">20M+</div><div>customer records migrated onto a single platform across 33 operating companies</div></div>
     <div class="card"><div class="metric">1,000+</div><div>sites rolled out, with automation that removed 70% of manual intervention</div></div>
-    <div class="card"><div class="metric">30+</div><div>organisations in 10+ countries coordinated today, at 95% on-time delivery</div></div>
+    <div class="card"><div class="metric">30+</div><div>organizations in 10+ countries coordinated today, at 95% on-time delivery</div></div>
   </div>
 </section>
 
 <section id="delivery">
   <h2>Delivery</h2>
-  <p class="intro">Platforms and programmes I have led or currently lead. Scale, constraints, and what changed.</p>
+  <p class="intro">Platforms and programs I have led or currently lead. Scale, constraints, and what changed.</p>
 
   <div class="filters" aria-label="Filter delivery work">
     <button aria-pressed="true" data-filter="all" data-group="d">All</button>
@@ -99,74 +102,83 @@ button.primary:hover{background:#08665f;border-color:#08665f}
   <div class="grid">
 
     <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Platform · TCI</div>
+      <div class="eyebrow">Platform · Telecom operator</div>
       <h3>One billing and customer platform for 33 companies</h3>
       <p>Thirty-three operating companies ran a mix of manual records, scattered databases and systems from different vendors. Customers were duplicated and some were billed twice. We replaced all of it with one platform on a single database, separated by company so each kept its own finances, serving more than 20 million lines across prepaid and postpaid.</p>
-      <p>I led the programme and owned the platform: a team of over 100, more than three years, migrating company by company. Every migration was proven with control totals and parallel runs before cutover. Delivered ahead of schedule overall, with zero regulatory incidents.</p>
+      <p>I led the program and owned the platform: a team of over 100, more than three years, migrating company by company. Every migration was proven with control totals and parallel runs before cutover. Delivered ahead of schedule overall, with zero regulatory incidents.</p>
+      <p class="method"><b>Method</b>Identity resolution and deduplication across 33 source systems &middot; control totals and parallel-run reconciliation to prove each migration</p>
       <p class="tech">Oracle · internal cloud · mediation, provisioning, banking and ERP integration</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Payments · TCI</div>
+      <div class="eyebrow">Payments · Telecom operator</div>
       <h3>One integration layer, four payment channels, 20+ banks</h3>
       <p>Customers paid at counters, on the web, at ATMs and in banking apps. Rather than four separate integrations, we built one layer connecting more than twenty banks over a mix of SOAP, REST and daily file transfer. Banks sent a real-time notice per payment plus a daily settlement file.</p>
       <p>An idempotency key stopped any payment being posted twice. Reconciliation matched every bank's file automatically each day, so only exceptions reached a person.</p>
+      <p class="method"><b>Method</b>Idempotency keys for exactly-once posting &middot; automated daily matching of bank settlement files, exceptions only to a person</p>
       <p class="tech">SOAP · REST · SFTP · idempotency · daily reconciliation</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Retail operations · TCI</div>
-      <h3>Order fulfilment across a national network of centres</h3>
-      <p>Equipment sold online and in sales centres had to be fulfilled from somewhere. The system held real-time stock for every centre and chose the fulfilling centre automatically from stock and the customer's location, then reduced stock and recorded the sale.</p>
+      <div class="eyebrow">Retail operations · Telecom operator</div>
+      <h3>Order fulfillment across a national network of centers</h3>
+      <p>Equipment sold online and in sales centers had to be fulfilled from somewhere. The system held real-time stock for every center and chose the fulfilling center automatically from stock and the customer's location, then reduced stock and recorded the sale.</p>
       <p>I owned the integration points — payments into the order system, and the billing platform into finance — which is where most of the failures lived: payments taken with no order created, and refunds that had to match an original transaction.</p>
+      <p class="method"><b>Method</b>Rule-based fulfillment sourcing from live stock and customer location &middot; transaction matching for refunds</p>
       <p class="tech">Real-time inventory · order sourcing · refunds and reconciliation</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="platform ai">
-      <div class="eyebrow">Infrastructure · TCI</div>
+      <div class="eyebrow">Infrastructure · Telecom operator</div>
       <h3>Nationwide rollout and operations automation</h3>
-      <p>A three-year rollout across more than a thousand sites with a team of 50 to 100, covering access, core transport, data centre and site networks. After configuration errors at go-live, we introduced standard templates and staging, which removed a recurring class of failure.</p>
+      <p>A three-year rollout across more than a thousand sites with a team of 50 to 100, covering access, core transport, data center and site networks. After configuration errors at go-live, we introduced standard templates and staging, which removed a recurring class of failure.</p>
       <p>Alongside it, an automation platform cut manual intervention by 70% through faster site configuration and activation, fewer field visits and quicker fault resolution. A machine-learning model for capacity planning improved planning accuracy by 40%.</p>
+      <p class="method"><b>Method</b>Supervised machine learning for capacity forecasting &middot; template-driven configuration with staged rollout to remove a recurring class of failure</p>
       <p class="tech">Network rollout · operations automation · ML capacity planning</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="ai">
-      <div class="eyebrow">Current · INESC TEC</div>
+      <div class="eyebrow">Current · Applied AI</div>
       <h3>An AI pipeline that checks reported progress against evidence</h3>
-      <p>Status reporting across thirty organisations consumed days and still missed things. I built a pipeline in Python over commercial and self-hosted language models that reads partner reports, meeting records and correspondence, drafts the weekly status, extracts actions with owners and dates, and flags where reported progress has nothing supporting it.</p>
-      <p>It runs with a second model as judge, human review before anything is used, and a fallback when confidence is low. When an upstream model update silently changed output quality, I pinned the version and added an evaluation gate before any future switch. It has caught an item reported on track with no evidence behind it, and an untracked dependency between two organisations.</p>
+      <p>Status reporting across thirty organizations consumed days and still missed things. I built a pipeline in Python over commercial and self-hosted language models that reads partner reports, meeting records and correspondence, drafts the weekly status, extracts actions with owners and dates, and flags where reported progress has nothing supporting it.</p>
+      <p>It runs with a second model as judge, human review before anything is used, and a fallback when confidence is low. When an upstream model update silently changed output quality, I pinned the version and added an evaluation gate before any future switch. It has caught an item reported on track with no evidence behind it, and an untracked dependency between two organizations.</p>
+      <p class="method"><b>Method</b>Retrieval over partner reports and correspondence &middot; structured extraction of actions, owners and dates &middot; a second model as judge &middot; confidence thresholds with human review and version-pinned evaluation gates</p>
       <p class="tech">Python · LLM orchestration · retrieval · evaluation gates · human oversight</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="robotics ai">
-      <div class="eyebrow">Data-driven programme · 15 partners</div>
+      <div class="eyebrow">Data-driven program · 15 partners</div>
       <h3>Robotics and real-time situational awareness for disaster response</h3>
-      <p>Ground and aerial robots working together in hazardous environments, combined with enhanced vision, multi-technology communications and laser-based charging into one real-time situational awareness infrastructure, with data-driven optimisation models and an API first responders can actually use.</p>
-      <p>Validated across three field pilots in different terrain — peri-urban, mountain and wildfire. The programme targets a 60% reduction in operation time and a 95% reduction in false positives from sensor readings.</p>
+      <p>Ground and aerial robots working together in hazardous environments, combined with enhanced vision, multi-technology communications and laser-based charging into one real-time situational awareness infrastructure, with data-driven optimization models and an API first responders can actually use.</p>
+      <p>Validated across three field pilots in different terrain — peri-urban, mountain and wildfire. The program targets a 60% reduction in operation time and a 95% reduction in false positives from sensor readings.</p>
+      <p class="method"><b>Method</b>Computer vision for detection in degraded conditions &middot; multi-sensor fusion into one situational picture &middot; data-driven optimization of communication and charging</p>
       <p class="tech">UGV–UAV cooperation · computer vision · resilient communications · €4.0M</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="robotics">
-      <div class="eyebrow">Data-driven programme · 20 partners, 12 countries</div>
+      <div class="eyebrow">Data-driven program · 20 partners, 12 countries</div>
       <h3>A drone fleet one pilot can run</h3>
-      <p>Today each drone needs its own pilot, which puts a hard ceiling on what a response team can do. The programme built an integrated platform letting a single pilot operate a fleet on multiple synchronised missions, delivering situational awareness and communication services to first responders.</p>
+      <p>Today each drone needs its own pilot, which puts a hard ceiling on what a response team can do. The program built an integrated platform letting a single pilot operate a fleet on multiple synchronised missions, delivering situational awareness and communication services to first responders.</p>
       <p>The platform moves drone control out of the hands of the people working the incident, so operational managers can make mission decisions instead. Measured on total mission time, cost and effectiveness, not deployment time alone.</p>
+      <p class="method"><b>Method</b>Mission planning and scheduling across a fleet &middot; decision support that moves control from pilots to operational managers</p>
       <p class="tech">Multi-UAS operations · search and rescue · forest fire response · €8M</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Data-driven programme · 35 organisations</div>
+      <div class="eyebrow">Data-driven program · 35 organizations</div>
       <h3>Portable connectivity for port logistics</h3>
       <p>A major port runs a private 5G network that does not reach its whole area, leaving zones with weak signal or none. We demonstrated a mobile 5G cell — effectively a portable base station that can be mounted in a car, a boat or a robot — to extend coverage where the fixed infrastructure does not reach.</p>
-      <p>Built on an open architecture, O-RAN, within a national programme on digital transition for transport and logistics.</p>
+      <p>Built on an open architecture, O-RAN, within a national program on digital transition for transport and logistics.</p>
+      <p class="method"><b>Method</b>Coverage measurement and gap analysis over the port area &middot; open radio access architecture for a relocatable cell</p>
       <p class="tech">O-RAN · private 5G · port logistics</p>
     </article>
 
     <article class="card item" data-group="d" data-kind="robotics ai">
-      <div class="eyebrow">Data-driven programme</div>
+      <div class="eyebrow">Data-driven program</div>
       <h3>Sensor fusion: radio and computer vision</h3>
       <p>Radio and vision have been separate fields. At higher frequencies, links depend on line of sight, so cameras can predict when an obstacle is about to break a connection and help build the 3D maps that position estimation needs. Running the other way, radio data makes vision robust against occlusion and poor light.</p>
       <p>The toolset includes vision-assisted antennas and base stations, a radio–vision simulator and a 3D environment modeller, with open datasets for the research community.</p>
+      <p class="method"><b>Method</b>Vision-aided prediction of link blockage &middot; radio and vision sensor fusion &middot; 3D environment reconstruction &middot; open datasets released for reuse</p>
       <p class="tech">Integrated sensing and communication · computer vision · 6G · €8.9M</p>
     </article>
 
@@ -181,7 +193,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
     <button aria-pressed="true" data-filter="all" data-group="p">All</button>
     <button aria-pressed="false" data-filter="ml" data-group="p">Machine learning</button>
     <button aria-pressed="false" data-filter="cv" data-group="p">Computer vision</button>
-    <button aria-pressed="false" data-filter="opt" data-group="p">Optimisation</button>
+    <button aria-pressed="false" data-filter="opt" data-group="p">Optimization</button>
   </div>
 
   <div class="grid">
@@ -190,6 +202,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <div class="eyebrow">Decision systems</div>
       <h3>TAPRA</h3>
       <p>Decides every slot where to move a limited fleet and how to split capacity between users whose demand keeps moving. Serves 45.8% of demand against 19.0% for a fixed installation, within 0.6 points of exhaustive search at a third of the compute per decision.</p>
+      <p class="method"><b>Method</b>Derivative-free optimization: coarse 3D grid then pattern search &middot; constant-velocity motion prediction between reports &middot; greedy best-link-first admission &middot; lexicographic objective &middot; a DQN agent trained as the learned baseline</p>
       <p class="tech">Python · NumPy · SciPy · PyTorch · ns-3</p>
       <a href="https://github.com/kamranshafafi/TAPRA">Repository ↗</a>
     </article>
@@ -198,6 +211,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <div class="eyebrow">Computer vision</div>
       <h3>VTOPA</h3>
       <p>Reads an environment from satellite imagery — detecting vehicles and estimating building heights — then places assets under line-of-sight constraints and evaluates the result at packet level. End to end, from image to measured throughput.</p>
+      <p class="method"><b>Method</b>Custom-trained object detection on satellite imagery with confidence thresholding &middot; building heights from multi-view edge detection and a probabilistic Hough transform &middot; particle swarm optimization under line-of-sight constraints</p>
       <p class="tech">YOLOv8 · OpenCV · Roboflow · PSO · ns-3</p>
       <a href="https://github.com/kamranshafafi/VTOPA">Repository ↗</a>
     </article>
@@ -206,6 +220,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <div class="eyebrow">Reinforcement learning</div>
       <h3>RLpos-3</h3>
       <p>A framework for training and validating reinforcement-learning agents against a network simulation, with a Gym interface, episode logging and evaluation. A deep Q-network learns obstacle-aware placement from interaction rather than from a model.</p>
+      <p class="method"><b>Method</b>Deep Q-network with configurable fully-connected layers &middot; epsilon-greedy exploration with polynomial decay &middot; uniform experience replay &middot; squared TD-error loss &middot; trained against a live simulator rather than a model of one</p>
       <p class="tech">TensorFlow · Python · C++ · ns-3 · OpenAI Gym</p>
       <a href="https://github.com/kamranshafafi/RLpos-3">Repository ↗</a>
     </article>
@@ -214,14 +229,16 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <div class="eyebrow">Capacity planning</div>
       <h3>EMTAD</h3>
       <p>Answers two questions at once: how many assets are needed, and where each one goes in three dimensions. Uses coverage-geometry intersection and a minimum-cover search, then refines positions under urban line-of-sight probability.</p>
+      <p class="method"><b>Method</b>Coverage-geometry intersection and minimum-cover search to fix the number of assets &middot; particle swarm refinement of 3D positions &middot; probabilistic line-of-sight model for the urban setting</p>
       <p class="tech">Python · particle search · ns-3</p>
       <a href="https://github.com/kamranshafafi/EMTAD">Repository ↗</a>
     </article>
 
     <article class="card item" data-group="p" data-kind="opt">
-      <div class="eyebrow">Constrained optimisation</div>
+      <div class="eyebrow">Constrained optimization</div>
       <h3>TOPA</h3>
-      <p>Joint demand- and obstacle-aware placement solved as a constrained optimisation problem, with propagation modelled from building geometry and the result evaluated in simulation.</p>
+      <p>Joint demand- and obstacle-aware placement solved as a constrained optimization problem, with propagation modeled from building geometry and the result evaluated in simulation.</p>
+      <p class="method"><b>Method</b>Nonlinear constrained optimization &middot; obstacle clearance written as explicit constraints &middot; deterministic propagation from building geometry</p>
       <p class="tech">GEKKO · Python · C++ · ns-3</p>
       <a href="https://github.com/kamranshafafi/TOPA">Repository ↗</a>
     </article>
@@ -230,6 +247,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <div class="eyebrow">Supervised learning</div>
       <h3>MLP</h3>
       <p>A controlled comparison of Adam against SGD on character classification, across 54 hyperparameter configurations with early stopping and a full evaluation pipeline. Best test accuracy 96.42%.</p>
+      <p class="method"><b>Method</b>Feedforward network with ReLU and a stratified validation split &middot; grid search over 54 configurations of depth, width, learning rate and batch size &middot; early stopping on validation loss &middot; Adam against SGD with momentum &middot; confusion-matrix evaluation</p>
       <p class="tech">PyTorch · scikit-learn · NumPy</p>
       <a href="https://github.com/kamranshafafi/MLP">Repository ↗</a>
     </article>
@@ -242,7 +260,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
   <div class="grid">
     <article class="card">
       <h3>Experience</h3>
-      <p>Technical Programme Lead at INESC TEC since 2021. Before that, sixteen years at a national telecommunications operator, ending as Head of Product and Data Strategy with a 173-person organisation and a €5M+ portfolio.</p>
+      <p>Technical Program Lead at a European research institute since 2021. Before that, sixteen years at a national telecommunications operator, ending as Head of Product and Data Strategy with a 173-person organization and a €5M+ portfolio.</p>
       <p class="tech">Delivery · data platforms · AI in production · governance</p>
     </article>
     <article class="card">
@@ -259,7 +277,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
     </article>
     <article class="card">
       <h3>Published work</h3>
-      <p>Peer-reviewed publications in IEEE and Springer journals on applied machine learning, optimisation and autonomous systems. Reviewer for IEEE and Elsevier.</p>
+      <p>Peer-reviewed publications in IEEE and Springer journals on applied machine learning, optimization and autonomous systems. Reviewer for IEEE and Elsevier.</p>
       <p class="tech"><a href="https://scholar.google.com/citations?user=ftJpHfwAAAAJ&amp;hl=en">Publications ↗</a></p>
     </article>
   </div>
