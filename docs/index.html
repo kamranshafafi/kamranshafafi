@@ -143,7 +143,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <h3>One billing and customer platform for 33 companies</h3>
       <p>Thirty-three operating companies ran a mix of manual records, scattered databases and systems from different vendors. Customers were duplicated and some were billed twice. We replaced all of it with one platform on a single database, separated by company so each kept its own finances, serving more than 20 million lines across prepaid and postpaid.</p>
       <p>I led the program and owned the platform: a team of over 100, more than three years, migrating company by company. Every migration was proven with control totals and parallel runs before cutover. Delivered ahead of schedule overall, with zero regulatory incidents.</p>
-      <p class="method"><b>Method</b>Identity resolution and deduplication across 33 source systems &middot; control totals and parallel-run reconciliation to prove each migration</p>
+      <p class="method"><b>Method</b>Identity resolution and deduplication across 33 source systems &middot; control totals and parallel-run reconciliation as the evidence for every cutover &middot; ownership kept separate per company inside one database, which is a data governance problem before it is a technical one</p>
       <p class="tech">Oracle · internal cloud · mediation, provisioning, banking and ERP integration</p>
     </article>
 
@@ -152,6 +152,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <h3>One integration layer, four payment channels, 20+ banks</h3>
       <p>Customers paid at counters, on the web, at ATMs and in banking apps. Rather than four separate integrations, we built one layer connecting more than twenty banks over a mix of SOAP, REST and daily file transfer. Banks sent a real-time notice per payment plus a daily settlement file.</p>
       <p>An idempotency key stopped any payment being posted twice. Reconciliation matched every bank's file automatically each day, so only exceptions reached a person.</p>
+      <p class="role"><b>My part</b>I owned the integration layer and the controls on it: one contract for every bank instead of twenty sets of bespoke code, and the rule that no payment can post twice however often it is retried. Money moving between organizations is where a reconciliation gap turns into a customer complaint and a regulator question, so the daily match was designed to need a person only for the exceptions.</p>
       <p class="method"><b>Method</b>Idempotency keys for exactly-once posting &middot; automated daily matching of bank settlement files, exceptions only to a person</p>
       <p class="tech">SOAP · REST · SFTP · idempotency · daily reconciliation</p>
     </article>
@@ -170,6 +171,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <h3>Nationwide rollout and operations automation</h3>
       <p>A three-year rollout across more than a thousand sites with a team of 50 to 100, covering access, core transport, data center and site networks. After configuration errors at go-live, we introduced standard templates and staging, which removed a recurring class of failure.</p>
       <p>Alongside it, an automation platform cut manual intervention by 70% through faster site configuration and activation, fewer field visits and quicker fault resolution. A machine-learning model for capacity planning improved planning accuracy by 40%.</p>
+      <p class="role"><b>My part</b>I ran the rollout and the operations work that followed it, with a team of 50 to 100 over three years. After configuration errors at go-live I made templates and a staging step mandatory rather than advisory, which is what removed the recurring failure. I did not build the forecasting model myself; I set what it had to predict and how we would know it was working.</p>
       <p class="method"><b>Method</b>Supervised machine learning for capacity forecasting &middot; template-driven configuration with staged rollout to remove a recurring class of failure</p>
       <p class="tech">Network rollout · operations automation · ML capacity planning</p>
     </article>
