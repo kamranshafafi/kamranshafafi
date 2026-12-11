@@ -134,11 +134,12 @@ button.primary:hover{background:#08665f;border-color:#08665f}
     <button aria-pressed="false" data-filter="platform" data-group="d">Platforms &amp; data</button>
     <button aria-pressed="false" data-filter="robotics" data-group="d">Robotics &amp; sensing</button>
     <button aria-pressed="false" data-filter="ai" data-group="d">AI in production</button>
+    <button aria-pressed="false" data-filter="gov" data-group="d">Data &amp; AI governance</button>
   </div>
 
   <div class="grid">
 
-    <article class="card item" data-group="d" data-kind="platform">
+    <article class="card item" data-group="d" data-kind="platform gov">
       <div class="eyebrow">Platform</div>
       <h3>One billing and customer platform for 33 companies</h3>
       <p>Thirty-three operating companies ran a mix of manual records, scattered databases and systems from different vendors. Customers were duplicated and some were billed twice. We replaced all of it with one platform on a single database, separated by company so each kept its own finances, serving more than 20 million lines across prepaid and postpaid.</p>
@@ -147,7 +148,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <p class="tech">Oracle · internal cloud · mediation, provisioning, banking and ERP integration</p>
     </article>
 
-    <article class="card item" data-group="d" data-kind="platform">
+    <article class="card item" data-group="d" data-kind="platform gov">
       <div class="eyebrow">Payments</div>
       <h3>One integration layer, four payment channels, 20+ banks</h3>
       <p>Customers paid at counters, on the web, at ATMs and in banking apps. Rather than four separate integrations, we built one layer connecting more than twenty banks over a mix of SOAP, REST and daily file transfer. Banks sent a real-time notice per payment plus a daily settlement file.</p>
@@ -176,12 +177,12 @@ button.primary:hover{background:#08665f;border-color:#08665f}
       <p class="tech">Network rollout · operations automation · ML capacity planning</p>
     </article>
 
-    <article class="card item" data-group="d" data-kind="ai">
+    <article class="card item" data-group="d" data-kind="ai gov">
       <div class="eyebrow">Applied AI</div>
       <h3>An AI pipeline that checks reported progress against evidence</h3>
       <p>Status reporting across thirty organizations consumed days and still missed things. I built a pipeline in Python over commercial and self-hosted language models that reads partner reports, meeting records and correspondence, drafts the weekly status, extracts actions with owners and dates, and flags where reported progress has nothing supporting it.</p>
       <p>It runs with a second model as judge, human review before anything is used, and a fallback when confidence is low. When an upstream model update silently changed output quality, I pinned the version and added an evaluation gate before any future switch. It has caught an item reported on track with no evidence behind it, and an untracked dependency between two organizations.</p>
-      <p class="method"><b>Method</b>Retrieval over partner reports and correspondence &middot; structured extraction of actions, owners and dates &middot; a second model as judge &middot; confidence thresholds with human review and version-pinned evaluation gates</p>
+      <p class="method"><b>Method</b>Retrieval over partner reports and correspondence &middot; structured extraction of actions, owners and dates &middot; a second model as judge &middot; confidence thresholds with human review and version-pinned evaluation gates. These are the controls an AI governance framework asks for, running in a real workflow rather than written in a policy.</p>
       <p class="tech">Python · LLM orchestration · retrieval · evaluation gates · human oversight</p>
     </article>
 
@@ -316,7 +317,7 @@ button.primary:hover{background:#08665f;border-color:#08665f}
         <span class="pill">CCNP</span>
         <span class="pill">Power BI</span>
       </p>
-      <p class="small">Working toward IAPP AIGP and CDMP, studying the EU AI Act, NIST AI RMF and ISO/IEC 42001.</p>
+      <p class="small">Working toward IAPP AIGP and CDMP (DAMA DMBOK), studying the EU AI Act, NIST AI RMF and ISO/IEC 42001.</p>
     </article>
     <article class="card">
       <h3>Published work</h3>
