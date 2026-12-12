@@ -99,9 +99,8 @@ section{padding:72px 0 8px}
 .section-intro{max-width:40em;color:var(--muted);margin:12px 0 28px}
 
 /* principles */
-.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);margin-top:28px}
-.principle{padding:22px 26px 6px 0}
-.principle+.principle{padding-left:26px;border-left:1px solid var(--line)}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:28px}
+.principle{padding:20px 0 8px;border-top:2px solid var(--ink)}
 .principle h3{font-family:var(--cond);font-size:26px;font-weight:600;line-height:1.15;margin-bottom:12px}
 .principle p{font-size:16px;color:#2F3D48}
 
@@ -120,6 +119,49 @@ section{padding:72px 0 8px}
 .flow .me{border-top-color:var(--amber)}
 .flow .me h3{color:#7E5610}
 .guard{margin:18px 0 0;padding:12px 16px;border:1px dashed #C9A45A;background:#FCF7EC;border-radius:8px;font-size:15px;max-width:none}
+
+
+/* governance dashboard prototype */
+.status-strip{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.status-strip span{font-size:14.5px;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+.status-strip .live{border-color:#9CCBB3;background:var(--green-bg)}
+.status-strip .proto{border-color:#D9C08C;background:#FCF7EC}
+.dash{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.dash h3{font-size:16px;margin:0 0 10px}
+.dash-sub{font-size:14px;color:var(--muted);margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#F7F9F8}
+.kpi b{display:block;font-family:var(--cond);font-size:28px;line-height:1.1;font-weight:600}
+.kpi span{font-size:13px;color:var(--muted);line-height:1.35;display:block}
+.kpi.bad b{color:#A9473C}
+.kpi.ok b{color:#1F5E58}
+.dash-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.dash-row:last-child{margin-bottom:0}
+.panel{border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.scroll{overflow-x:auto}
+.dt{width:100%;border-collapse:collapse;font-size:14px}
+.dt th{text-align:left;background:#163447;color:#fff;font-weight:500;font-size:13px;padding:8px 10px}
+.dt td{padding:10px;border-bottom:1px solid #E7ECE9;vertical-align:top}
+.dt tr.hl td{background:#FFF6E3}
+.dt td small{display:block;color:var(--muted);font-size:12.5px}
+.alarms{border-color:#EDD2CD;background:#FDF7F6}
+.alarms h3{color:#8E3A30}
+.alarm{border-left:3px solid #D9A39A;background:#fff;padding:9px 10px;margin-bottom:8px;border-radius:0 6px 6px 0;font-size:13.5px;line-height:1.45}
+.alarm.warn{border-left-color:#D9B56A}
+.alarm b{color:var(--ink)}
+.alarm .who{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.alarm .acts{display:flex;gap:6px;margin-top:6px}
+.alarm .who:empty{display:none}
+.alarm button{font:500 12.5px/1 var(--sans);padding:6px 10px;border-radius:5px;border:1px solid #B9C4BF;background:#fff;color:var(--ink);cursor:pointer}
+.alarm button.confirm{background:var(--ink);border-color:var(--ink);color:#fff}
+.alarm.done{opacity:.6}
+.alarm .result{display:block;font-weight:600;font-size:12.5px;margin-top:6px}
+.drafts{border-color:#C9CBEB;background:#F6F6FC}
+.drafts h3{color:#3E4290}
+.draft{background:#fff;border-left:3px solid #8E91CF;padding:9px 10px;margin-bottom:8px;border-radius:0 6px 6px 0;font-size:13.5px;line-height:1.45}
+.draft span{color:var(--muted);font-size:12.5px}
+.move{margin-top:10px;font-size:13.5px;padding:9px 12px;border:1px dashed #C9A45A;background:#FCF7EC;border-radius:6px}
+.dash-foot{margin:16px 0 0;font-size:14.5px;padding:10px 14px;border:1px dashed #C9A45A;background:#FCF7EC;border-radius:8px}
 
 /* filters */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -195,9 +237,10 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
 @media (max-width:900px){
   .hero .wrap,.background,.contact{grid-template-columns:1fr;gap:36px}
   .principles{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dash-row{grid-template-columns:1fr}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow li::after{display:none}
-  .principle+.principle{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .work,.code{grid-template-columns:1fr;gap:10px}
   .code .repo{justify-self:start}
 }
@@ -205,6 +248,8 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
   .wrap{padding:0 20px}
   .top nav a{margin:0 16px 0 0}
   .proof .wrap{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash{padding:14px}
   .flow{grid-template-columns:1fr}
   .fig+.fig{border-left:0;padding-left:0;border-top:1px solid rgba(230,238,240,.16)}
   .board{padding:16px 14px 12px}
@@ -239,6 +284,9 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
   h2{font-size:16pt;break-after:avoid}
   .principles{display:block;border-top:1pt solid #000}
   .flow{display:block}
+  .dash-row,.kpis{display:block}
+  .kpi,.panel{margin-bottom:6pt;break-inside:avoid}
+  .alarm .acts{display:none}
   .flow li{margin-bottom:5pt;break-inside:avoid;padding:6pt 8pt}
   .flow li::after{display:none}
   .guard{background:#fff}
@@ -265,6 +313,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <nav aria-label="Sections">
       <a href="#principles">How I work</a>
       <a href="#pipeline">Pipeline</a>
+      <a href="#dashboard">Dashboard</a>
       <a href="#delivery">Work</a>
       <a href="#projects">Code</a>
       <a href="#background">Background</a>
@@ -341,6 +390,10 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
         <h3>A migration is finished when the money is proven.</h3>
         <p>Not when the switch is flipped. Thirty-three times, control totals and shadow billing had to match before a company could cut over, with rollback ready and support until the first clean billing cycle.</p>
       </div>
+      <div class="principle">
+        <h3>AI drafts, rules order, people decide.</h3>
+        <p>A model may draft and a rule may sort, but a person confirms. Every alarm and every draft carries its evidence and an owner who can dismiss it. Rules come before AI, and the AI layer earns more scope only when people rarely have to correct it.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -359,6 +412,77 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
       <li class="me"><span class="n">Step 6</span><h3>Decide</h3><p>I review everything before it goes out, name owners, add tests and raise risks at the steering meeting.</p></li>
     </ol>
     <p class="guard"><b>Guardrails.</b> Only project data partners already share. Nothing goes out without my review. The model version is pinned behind an evaluation check. The AI flags; people decide.</p>
+  </div>
+</section>
+
+
+<section id="dashboard">
+  <div class="wrap">
+    <h2>Governance dashboard</h2>
+    <p class="section-intro">The next phase I designed on top of the pipeline: rules first, then alarms and escalation, then AI drafts that a person confirms. Try the alarms below.</p>
+    <div class="status-strip">
+      <span class="live">Running today: the weekly evidence report and pipeline above</span>
+      <span class="proto">Prototype with sample data: this dashboard, its alarms and AI drafts</span>
+    </div>
+
+    <div class="dash" aria-label="Governance dashboard prototype with sample data">
+      <h3>Governance view</h3>
+      <p class="dash-sub">Simple rules, no AI. Sample data.</p>
+      <div class="kpis">
+        <div class="kpi ok"><b>92%</b><span>actions with an owner and a date</span></div>
+        <div class="kpi bad"><b id="kOverdue">7</b><span>overdue actions</span></div>
+        <div class="kpi ok"><b>81%</b><span>green milestones backed by evidence</span></div>
+        <div class="kpi bad"><b id="kDecisions">3</b><span>decisions waiting more than 5 days</span></div>
+        <div class="kpi bad"><b id="kEsc">2</b><span>open escalations</span></div>
+        <div class="kpi bad"><b id="kAlarms">5</b><span>alarms waiting for a person</span></div>
+      </div>
+
+      <div class="dash-row">
+        <div class="panel scroll">
+          <table class="dt" id="progTable">
+            <thead><tr><th>Program</th><th>Gate</th><th>Reported</th><th>Evidence</th><th>Next milestone</th></tr></thead>
+            <tbody>
+              <tr data-p="A"><td><b>Program A</b><small>Company migration, wave 2</small></td><td>Go-live readiness</td><td><span class="tag green">Green</span></td><td><span class="tag amber">2 of 5 proofs</span></td><td>Cut-over in 12 days</td></tr>
+              <tr data-p="B"><td><b>Program B</b><small>Payments integration</small></td><td>Build</td><td><span class="tag amber">Amber</span></td><td><span class="tag amber">Partial</span></td><td>Bank link test in 8 days</td></tr>
+              <tr data-p="C"><td><b>Program C</b><small>Field trial program</small></td><td>Handoff</td><td><span class="tag green">Green</span></td><td><span class="tag red">No signed gap list</span></td><td>Baseline sign-off in 4 days</td></tr>
+              <tr data-p="D"><td><b>Program D</b><small>Platform rollout</small></td><td>Hypercare</td><td><span class="tag green">Green</span></td><td><span class="tag green">Complete</span></td><td>Hypercare exit in 6 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel alarms" id="alarmPanel">
+          <h3>Alarms needing a person</h3>
+          <div class="alarm" data-p="A" data-k="kEsc"><b>Green without evidence.</b> Program A reports go-live ready; the interface test is not found.<span class="who">Owner: PM A. Add the test before go/no-go.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm" data-p="B" data-k="kEsc"><b>Dependency at risk.</b> Program B's bank test depends on a supplier delivery, now 6 days late.<span class="who">Owner: PM B. Escalate to the program manager.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm warn" data-p="B" data-k="kOverdue"><b>Action without owner.</b> "Confirm the settlement report format" was agreed in Tuesday's minutes; no owner after 2 days.<span class="who">Suggested owner taken from the minutes.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm warn" data-p="C" data-k="kDecisions"><b>Decision waiting.</b> Change request CR-14 has waited 7 days.<span class="who">Escalate to the director if not decided by Friday.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm warn" data-p="C"><b>Silence.</b> No update from Program C for 9 days.<span class="who">Ask PM C for status with evidence.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+        </div>
+      </div>
+
+      <div class="dash-row">
+        <div class="panel scroll">
+          <h3>Migration wave board: Program A, wave 2</h3>
+          <table class="dt">
+            <thead><tr><th>Company</th><th>Version</th><th>Custom changes</th><th>Interfaces mapped / tested</th><th>Fit-gap</th><th>Go / no-go</th></tr></thead>
+            <tbody>
+              <tr><td><b>Company 1</b></td><td>Current</td><td>2</td><td>7 / 7</td><td><span class="tag green">Signed</span></td><td><span class="tag green">Go</span></td></tr>
+              <tr><td><b>Company 2</b></td><td>Current</td><td>3</td><td>8 / 6</td><td><span class="tag green">Signed</span></td><td><span class="tag amber">Pending tests</span></td></tr>
+              <tr><td><b>Company 3</b></td><td>Older</td><td>9</td><td>11 / 4</td><td><span class="tag amber">2 open gaps</span></td><td><span class="tag red">No-go: interface</span></td></tr>
+              <tr><td><b>Company 4</b></td><td>Current</td><td>1</td><td>6 / 6</td><td><span class="tag green">Signed</span></td><td><span class="tag green">Go</span></td></tr>
+            </tbody>
+          </table>
+          <p class="move"><b>Suggested move:</b> shift Company 3 to wave 3 (older version, most custom changes). Rule: same version and few custom changes go first. The PM decides.</p>
+        </div>
+        <div class="panel drafts">
+          <h3>AI drafts waiting for a person</h3>
+          <div class="draft"><b>Fit-gap draft, Company 3.</b> 26 requirements classified; 5 marked unsure. <span>Solution team, waiting 1 day</span></div>
+          <div class="draft"><b>Task plan draft, Company 3.</b> 14 tasks from 2 gaps and 7 untested interfaces. <span>PM A, waiting 2 days</span></div>
+          <div class="draft"><b>Similar past risk.</b> Interface failures delayed two earlier migrations; an on-site test the week before worked. <span>From the knowledge base</span></div>
+          <div class="draft"><b>Quality of drafts, last 4 weeks.</b> Drafts changed by people: 12%. Alarms dismissed: 9%. <span>Scale only if trusted</span></div>
+        </div>
+      </div>
+      <p class="dash-foot"><b>AI drafts, rules order, people decide.</b> Every draft and alarm needs a person to confirm it.</p>
+    </div>
   </div>
 </section>
 
@@ -668,6 +792,25 @@ document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListene
     p.hidden = b.dataset.filter!=='all' && p.dataset.kind.split(' ').indexOf(b.dataset.filter)<0;
   });
 });});
+
+
+/* dashboard prototype: a person confirms or dismisses each alarm */
+document.querySelectorAll('.alarm').forEach(function(a){
+  var row=document.querySelector('#progTable tr[data-p="'+a.dataset.p+'"]');
+  a.addEventListener('mouseenter',function(){if(row)row.classList.add('hl');});
+  a.addEventListener('mouseleave',function(){if(row)row.classList.remove('hl');});
+  a.querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){
+    if(a.classList.contains('done'))return;
+    a.classList.add('done');
+    var acts=a.querySelector('.acts'); acts.remove();
+    var r=document.createElement('span'); r.className='result';
+    var confirmed=btn.classList.contains('confirm');
+    r.textContent=confirmed?'Confirmed by you. Sent to the owner with its evidence.':'Dismissed by you. Logged to improve the rules.';
+    a.appendChild(r);
+    var k=document.getElementById('kAlarms'); k.textContent=Math.max(0,parseInt(k.textContent,10)-1);
+    if(!confirmed&&a.dataset.k){var c=document.getElementById(a.dataset.k); if(c)c.textContent=Math.max(0,parseInt(c.textContent,10)-1);}
+  });});
+});
 
 /* PDF: show everything, open every detail, then print */
 function prepPrint(){
