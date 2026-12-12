@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kamran Shafafi — Program lead for AI and data delivery</title>
-<meta name="description" content="Kamran Shafafi, program lead for AI and data delivery. National-scale platform delivery, applied AI built and governed in the field, and public code.">
+<title>Kamran Shafafi — Senior program manager, AI and data-driven solutions</title>
+<meta name="description" content="Kamran Shafafi, senior program manager applying AI and data-driven solutions across telecom, payments, retail, infrastructure, emergency response and smart environments.">
 <link rel="canonical" href="https://kamranshafafi.github.io/kamranshafafi/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://kamranshafafi.github.io/kamranshafafi/">
-<meta property="og:title" content="Kamran Shafafi — Program lead for AI and data delivery">
+<meta property="og:title" content="Kamran Shafafi — Senior program manager, AI and data-driven solutions">
 <meta property="og:description" content="Programs that have to work outside the lab, across many organizations, with the AI parts built and governed by the same person.">
 <meta property="og:image" content="https://kamranshafafi.github.io/kamranshafafi/kamran-shafafi.jpg">
 <meta name="twitter:card" content="summary">
@@ -54,6 +54,7 @@ p{margin:0 0 14px}
 .hero h1{font-size:clamp(44px,6.4vw,72px);color:#fff}
 .position{font-family:var(--cond);font-size:clamp(22px,2.6vw,28px);font-weight:500;color:#BFE3DA;margin:10px 0 22px}
 .hero p{max-width:34em;font-size:18px}
+.hero .domains{font-size:15.5px;color:var(--on-field-muted);margin-top:-4px}
 .hero a{color:#BFE3DA}
 .links{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:22px}
 .btn{display:inline-block;font:600 15px/1 var(--sans);padding:12px 18px;border-radius:6px;border:1px solid transparent;cursor:pointer;text-decoration:none}
@@ -330,8 +331,9 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
         <div><span>Porto, Portugal</span><span>PhD, Electrical and Computer Engineering</span></div>
       </div>
       <h1>Kamran Shafafi</h1>
-      <p class="position">Program lead for AI and data delivery</p>
+      <p class="position">Senior program manager applying AI and data-driven solutions</p>
       <p>I run programs that have to work outside the lab, across many organizations, and I build the AI parts myself. That is how I know which status reports to believe.</p>
+      <p class="domains">Applied in telecom, payments, retail, infrastructure, emergency response and smart environments.</p>
       <div class="links">
         <a class="btn btn-light" href="mailto:kamranshafafi@gmail.com">Email me</a>
         <a href="https://www.linkedin.com/in/kamranshafafi">LinkedIn</a>
@@ -535,7 +537,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <article class="work item" data-group="d" data-kind="robotics ai">
       <div class="work-meta"><span class="kind">Data-driven program</span><span class="scale">€8.9M</span></div>
       <div class="work-body">
-        <h3>Sensor fusion: radio and computer vision</h3>
+        <h3>Sensor fusion for smart environments: camera and radio data</h3>
         <p>At higher frequencies, links depend on line of sight, so cameras can predict when an obstacle is about to break a connection and help build the 3D maps that positioning needs. Running the other way, radio data makes vision robust against occlusion and poor light.</p>
         <details>
           <summary>My part, method and stack</summary>
@@ -650,7 +652,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
 <section id="projects">
   <div class="wrap">
     <h2>Code</h2>
-    <p class="section-intro">Public repositories. Each holds the implementation, the scenario files and the scripts that reproduce the reported numbers.</p>
+    <p class="section-intro">The test setting was wireless networks for emergency response and smart environments. The problem underneath is general: placing limited mobile resources where demand is, and where it moves. Each repository holds the code, the scenarios and the scripts that reproduce the numbers.</p>
 
     <div class="filters" role="group" aria-label="Filter code">
       <button aria-pressed="true" data-filter="all" data-group="p">All</button>
@@ -662,7 +664,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <article class="code item" data-group="p" data-kind="opt ml">
       <div><span class="name">TAPRA</span><span class="area">Decision systems</span></div>
       <div>
-        <p>Decides every slot where to move a limited fleet and how to split capacity between users whose demand keeps moving. Serves 45.8% of demand against 19.0% for a fixed installation, within 0.6 points of exhaustive search at a third of the compute.</p>
+        <p>Decides, every few seconds, where to move a limited fleet of mobile resources and how to split capacity between users whose demand keeps moving. Serves 45.8% of demand against 19.0% for a fixed installation, within 0.6 points of exhaustive search at a third of the compute.</p>
         <details><summary>Method and stack</summary><dl>
           <dt>Method</dt><dd>Derivative-free optimization with a coarse 3D grid then pattern search; constant-velocity motion prediction; greedy best-link-first admission; a DQN agent as the learned baseline</dd>
           <dt>Stack</dt><dd>Python, NumPy, SciPy, PyTorch, ns-3</dd></dl></details>
@@ -673,7 +675,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <article class="code item" data-group="p" data-kind="cv opt">
       <div><span class="name">VTOPA</span><span class="area">Computer vision</span></div>
       <div>
-        <p>Reads an environment from satellite imagery, detecting vehicles and estimating building heights, then places assets under line-of-sight constraints and measures the result at packet level.</p>
+        <p>Reads a site from satellite imagery, detecting vehicles and estimating building heights, then places mobile resources where they can reach people and measures the result.</p>
         <details><summary>Method and stack</summary><dl>
           <dt>Method</dt><dd>Custom-trained object detection on satellite imagery; building heights from multi-view edge detection and a probabilistic Hough transform; particle swarm optimization under line-of-sight constraints</dd>
           <dt>Stack</dt><dd>YOLOv8, OpenCV, Roboflow, PSO, ns-3</dd></dl></details>
@@ -684,7 +686,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <article class="code item" data-group="p" data-kind="ml">
       <div><span class="name">RLpos-3</span><span class="area">Reinforcement learning</span></div>
       <div>
-        <p>Trains and validates reinforcement-learning agents against a live network simulation through a Gym interface. A deep Q-network learns obstacle-aware placement from interaction rather than from a model.</p>
+        <p>Trains reinforcement-learning agents inside a live simulated environment. A deep Q-network learns where to place resources around obstacles by trial, not from a hand-built model.</p>
         <details><summary>Method and stack</summary><dl>
           <dt>Method</dt><dd>Deep Q-network; epsilon-greedy exploration with polynomial decay; uniform experience replay; squared TD-error loss</dd>
           <dt>Stack</dt><dd>TensorFlow, Python, C++, ns-3, OpenAI Gym</dd></dl></details>
@@ -706,7 +708,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <article class="code item" data-group="p" data-kind="opt">
       <div><span class="name">EMTAD</span><span class="area">Capacity planning</span></div>
       <div>
-        <p>Answers two questions at once: how many assets are needed, and where each one goes in three dimensions.</p>
+        <p>Answers two planning questions at once: how many mobile resources an area needs, and where each one goes in three dimensions.</p>
         <details><summary>Method and stack</summary><dl>
           <dt>Method</dt><dd>Coverage-geometry intersection and minimum-cover search; particle swarm refinement of 3D positions; probabilistic line-of-sight model</dd>
           <dt>Stack</dt><dd>Python, ns-3</dd></dl></details>
@@ -717,7 +719,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <article class="code item" data-group="p" data-kind="opt">
       <div><span class="name">TOPA</span><span class="area">Constrained optimization</span></div>
       <div>
-        <p>Demand- and obstacle-aware placement solved as a constrained optimization problem, with propagation modeled from building geometry and the result tested in simulation.</p>
+        <p>Places resources around demand and obstacles as a constrained optimization problem, with signal paths modeled from building geometry and the result tested in simulation.</p>
         <details><summary>Method and stack</summary><dl>
           <dt>Method</dt><dd>Nonlinear constrained optimization; obstacle clearance as explicit constraints; deterministic propagation from building geometry</dd>
           <dt>Stack</dt><dd>GEKKO, Python, C++, ns-3</dd></dl></details>
