@@ -69,7 +69,16 @@ p{margin:0 0 14px}
 .board th{text-align:left;font-weight:500;color:var(--muted);font-size:13px;padding:6px 8px 8px 0;border-bottom:1px solid var(--line)}
 .board td{padding:11px 8px 11px 0;border-bottom:1px solid #E7ECE9;vertical-align:top}
 .board tr:last-child td{border-bottom:0}
-.board td:first-child{font-weight:500;width:38%}
+.board td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-weight:600;font-size:13px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.green{background:var(--green-bg);color:#256E4B}
+.tag.amber{background:var(--amber-bg);color:#7E5610}
+.tag.red{background:#F7E3E0;color:#8E3A30}
+.mismatch{margin-top:14px;background:#FBF3F1;border:1px solid #EDD2CD;border-radius:8px;padding:12px 14px}
+.mismatch h3{font-size:15px;color:#8E3A30;margin:0 0 8px}
+.mismatch p{font-size:14px;line-height:1.45;margin:0 0 8px;padding-left:10px;border-left:3px solid #D9A39A}
+.mismatch p:last-child{margin-bottom:0}
+.mismatch span{color:var(--muted)}
 .verdict{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#EEF1EF;color:var(--muted)}
 .verdict::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .verdict.green{background:var(--green-bg);color:var(--green)}
@@ -95,6 +104,22 @@ section{padding:72px 0 8px}
 .principle+.principle{padding-left:26px;border-left:1px solid var(--line)}
 .principle h3{font-family:var(--cond);font-size:26px;font-weight:600;line-height:1.15;margin-bottom:12px}
 .principle p{font-size:16px;color:#2F3D48}
+
+
+/* pipeline (Figure A) */
+.flow{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.flow li{position:relative;background:var(--surface);border:1px solid var(--line);border-top:4px solid #9AA8A3;border-radius:8px;padding:14px 14px 12px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:30px;width:10px;height:10px;border-top:2px solid #9AA8A3;border-right:2px solid #9AA8A3;transform:rotate(45deg)}
+.flow .n{display:block;font-size:13.5px;color:var(--muted);margin-bottom:2px}
+.flow h3{font-size:17px;margin:0 0 6px}
+.flow p{font-size:14.5px;line-height:1.5;margin:0;color:#2F3D48}
+.flow .ai{border-top-color:#5B5FB0}
+.flow .ai h3{color:#3E4290}
+.flow .out{border-top-color:var(--green)}
+.flow .out h3{color:#256E4B}
+.flow .me{border-top-color:var(--amber)}
+.flow .me h3{color:#7E5610}
+.guard{margin:18px 0 0;padding:12px 16px;border:1px dashed #C9A45A;background:#FCF7EC;border-radius:8px;font-size:15px;max-width:none}
 
 /* filters */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -157,11 +182,12 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
 
 /* one load moment: the board resolves status against evidence */
 @media (prefers-reduced-motion:no-preference){
-  .js .verdict{animation:resolve .4s ease-out both}
-  .js tr:nth-child(1) .verdict{animation-delay:.5s}
-  .js tr:nth-child(2) .verdict{animation-delay:.9s}
-  .js tr:nth-child(3) .verdict{animation-delay:1.3s}
-  .js tr:nth-child(4) .verdict{animation-delay:1.7s}
+  .js .board td:last-child .tag{animation:resolve .4s ease-out both}
+  .js .board tr:nth-child(1) td:last-child .tag{animation-delay:.5s}
+  .js .board tr:nth-child(2) td:last-child .tag{animation-delay:.8s}
+  .js .board tr:nth-child(3) td:last-child .tag{animation-delay:1.1s}
+  .js .board tr:nth-child(4) td:last-child .tag{animation-delay:1.4s}
+  .js .mismatch{animation:resolve .5s ease-out 1.9s both}
   @keyframes resolve{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 }
 
@@ -169,6 +195,8 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
 @media (max-width:900px){
   .hero .wrap,.background,.contact{grid-template-columns:1fr;gap:36px}
   .principles{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow li::after{display:none}
   .principle+.principle{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .work,.code{grid-template-columns:1fr;gap:10px}
   .code .repo{justify-self:start}
@@ -177,6 +205,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
   .wrap{padding:0 20px}
   .top nav a{margin:0 16px 0 0}
   .proof .wrap{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
   .fig+.fig{border-left:0;padding-left:0;border-top:1px solid rgba(230,238,240,.16)}
   .board{padding:16px 14px 12px}
   .board table,.board tbody,.board tr,.board td{display:block;width:100%}
@@ -209,6 +238,10 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
   section{padding:14pt 0 0}
   h2{font-size:16pt;break-after:avoid}
   .principles{display:block;border-top:1pt solid #000}
+  .flow{display:block}
+  .flow li{margin-bottom:5pt;break-inside:avoid;padding:6pt 8pt}
+  .flow li::after{display:none}
+  .guard{background:#fff}
   .principle{padding:6pt 0!important;border:0!important}
   .principle h3{font-size:12pt}
   .work,.code{display:block;padding:8pt 0}
@@ -231,6 +264,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <strong>Kamran Shafafi</strong>
     <nav aria-label="Sections">
       <a href="#principles">How I work</a>
+      <a href="#pipeline">Pipeline</a>
       <a href="#delivery">Work</a>
       <a href="#projects">Code</a>
       <a href="#background">Background</a>
@@ -257,21 +291,26 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
       </div>
     </div>
 
-    <figure class="board" aria-label="Illustration of a weekly status checked against evidence">
+    <figure class="board" aria-label="Illustration of a weekly evidence report">
       <div class="board-head">
-        <h2>Weekly status, checked against evidence</h2>
+        <h2>This week's evidence report</h2>
         <small>Illustration</small>
       </div>
       <table>
-        <thead><tr><th>Item</th><th>Reported</th><th>Evidence found</th><th>Status</th></tr></thead>
+        <thead><tr><th>Program</th><th>Work package</th><th>Partner claims</th><th>Evidence found</th></tr></thead>
         <tbody>
-          <tr><td>Field trial data delivered</td><td data-l="Reported">On track</td><td data-l="Evidence">Signed delivery report</td><td><span class="verdict green">Green</span></td></tr>
-          <tr><td>Edge-to-cloud integration</td><td data-l="Reported">On track</td><td data-l="Evidence" class="evidence-missing">No test result</td><td><span class="verdict amber">Amber</span></td></tr>
-          <tr><td>Dependency between two partners</td><td data-l="Reported">Not tracked</td><td data-l="Evidence" class="evidence-missing">Found in meeting notes</td><td><span class="verdict amber">Amber</span></td></tr>
-          <tr><td>Data management plan update</td><td data-l="Reported">Done</td><td data-l="Evidence">Approved version</td><td><span class="verdict green">Green</span></td></tr>
+          <tr><td>Program 1</td><td data-l="Work package">Integration and testing</td><td data-l="Partner claims"><span class="tag green">Done</span></td><td data-l="Evidence"><span class="tag red">No test report</span></td></tr>
+          <tr><td>Program 2</td><td data-l="Work package">Field trials</td><td data-l="Partner claims"><span class="tag amber">On track</span></td><td data-l="Evidence"><span class="tag amber">Plan only</span></td></tr>
+          <tr><td>Program 3</td><td data-l="Work package">Platform build</td><td data-l="Partner claims"><span class="tag green">Done</span></td><td data-l="Evidence"><span class="tag green">Deliverable submitted</span></td></tr>
+          <tr><td>Program 4</td><td data-l="Work package">Requirements</td><td data-l="Partner claims"><span class="tag green">Done</span></td><td data-l="Evidence"><span class="tag green">Signed document</span></td></tr>
         </tbody>
       </table>
-      <p class="board-foot">How my evidence pipeline reads a weekly report. An item stays green only when something supports it, and a person reviews every result before it goes out.</p>
+      <div class="mismatch">
+        <h3>Mismatches for my review</h3>
+        <p><b>Green without evidence.</b> Program 1 reports integration done, with no test report behind it. <span>Next: name an owner and an integration test.</span></p>
+        <p><b>A dependency nobody tracks.</b> One partner's task needs another partner's output that is not in their plan. <span>Next: name an owner and raise it at the steering meeting.</span></p>
+      </div>
+      <p class="board-foot">AI prepares the report; I review everything and decide. Programs and partners here are placeholders.</p>
     </figure>
   </div>
 </header>
@@ -306,9 +345,26 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
   </div>
 </section>
 
+
+<section id="pipeline">
+  <div class="wrap">
+    <h2>The evidence pipeline</h2>
+    <p class="section-intro">What runs behind that report today. It reads what people wrote and checks it against what was actually delivered.</p>
+    <ol class="flow">
+      <li><span class="n">Step 1</span><h3>Sources</h3><p>Emails and threads, meeting minutes and notes, partner reports and deliverables.</p></li>
+      <li><span class="n">Step 2</span><h3>Collect</h3><p>Python gathers the week's material per program, using only data partners already share, as agreed in writing.</p></li>
+      <li class="ai"><span class="n">Step 3</span><h3>Extract</h3><p>A language model pulls out actions, owners, due dates, decisions, status claims and dependencies between partners.</p></li>
+      <li class="ai"><span class="n">Step 4</span><h3>Check</h3><p>Every "done" must point to a document, a test result or a signed deliverable. Every action needs one owner and a date.</p></li>
+      <li class="out"><span class="n">Step 5</span><h3>Draft</h3><p>Weekly status, the action list with owners and dates, and the mismatches: green without evidence, dependencies nobody tracks.</p></li>
+      <li class="me"><span class="n">Step 6</span><h3>Decide</h3><p>I review everything before it goes out, name owners, add tests and raise risks at the steering meeting.</p></li>
+    </ol>
+    <p class="guard"><b>Guardrails.</b> Only project data partners already share. Nothing goes out without my review. The model version is pinned behind an evaluation check. The AI flags; people decide.</p>
+  </div>
+</section>
+
 <section id="delivery">
   <div class="wrap">
-    <h2>Work</h2>
+    <h2>Selected work</h2>
     <p class="section-intro">Platforms and programs I have led or lead today. Open any item for my part, the method and the stack.</p>
 
     <div class="filters" role="group" aria-label="Filter work">
