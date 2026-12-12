@@ -3,335 +3,580 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kamran Shafafi — Data, AI and Technology Delivery</title>
-<meta name="description" content="Kamran Shafafi — technology and program leadership, applied AI, data science and data governance. Platform delivery at national scale and production machine learning.">
+<title>Kamran Shafafi — Program lead for AI and data delivery</title>
+<meta name="description" content="Kamran Shafafi, program lead for AI and data delivery. National-scale platform delivery, applied AI built and governed in the field, and public code.">
 <link rel="canonical" href="https://kamranshafafi.github.io/kamranshafafi/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://kamranshafafi.github.io/kamranshafafi/">
-<meta property="og:title" content="Kamran Shafafi — Data, AI and Technology Delivery">
-<meta property="og:description" content="Platform delivery at national scale, production machine learning, and public code: optimization, reinforcement learning and computer vision.">
+<meta property="og:title" content="Kamran Shafafi — Program lead for AI and data delivery">
+<meta property="og:description" content="Programs that have to work outside the lab, across many organizations, with the AI parts built and governed by the same person.">
 <meta property="og:image" content="https://kamranshafafi.github.io/kamranshafafi/kamran-shafafi.jpg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="https://github.com/kamranshafafi.png">
+<link rel="icon" href="kamran-shafafi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#f5f7fa;color:#17283b;font:16px/1.65 system-ui,-apple-system,sans-serif}
-main,nav,.wrap{max-width:1120px;margin:auto;padding:24px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-a{color:#08665f;text-underline-offset:4px}
-nav a{margin-right:14px;text-decoration:none;font-size:15px}
-nav a:hover{text-decoration:underline}
-header{background:#10263b;color:white;padding:48px 0}
-header a{color:#a7e7dc}
-.hero{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
-.hero img{width:180px;height:180px;border-radius:50%;object-fit:cover;object-position:50% 50%;border:4px solid rgba(167,231,220,.35);flex:none}
-.hero div{flex:1 1 420px}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.04;letter-spacing:-.04em;margin:10px 0}
-h2{font-size:30px;letter-spacing:-.03em;margin:40px 0 6px}
-h3{margin:8px 0;font-size:21px}
-.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:#08776c}
-header .eyebrow{color:#a7e7dc}
-.lead{font-size:20px;max-width:720px}
-.intro{color:#516377;max-width:760px;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.card{background:white;border:1px solid #dce3e9;border-radius:12px;padding:24px;display:flex;flex-direction:column}
-.card p{margin:8px 0 14px}
-.tech{font-size:13px;color:#516377;margin-top:auto}
-.role{font-size:14px;color:#17283b;background:#eef4f3;border-left:3px solid #08776c;padding:10px 12px;border-radius:4px}
-.role b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#08776c;margin-bottom:3px}
-.method{font-size:13px;color:#2b3f54;margin-top:auto;padding-top:12px;border-top:1px solid #e4eaf0}
-.method b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#08776c;margin-bottom:3px}
-.method+.tech{margin-top:6px}
-.metric{font-size:36px;font-weight:750;line-height:1.2}
-.small{font-size:14px;color:#516377}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-button{border:1px solid #aebec8;background:white;padding:9px 14px;border-radius:20px;cursor:pointer;font:inherit;color:#17283b}
-button[aria-pressed=true]{background:#10263b;color:white;border-color:#10263b}
-button:focus-visible,a:focus-visible{outline:3px solid #b87d20;outline-offset:3px}
+:root{
+  --ink:#15222E; --muted:#56656F; --paper:#F2F4F1; --surface:#FFFFFF; --line:#D4DBD7;
+  --field:#0E2433; --field-2:#163447; --on-field:#E6EEF0; --on-field-muted:#A3B6BF;
+  --teal:#0B6B63; --green:#2F8A5F; --amber:#B9801A; --amber-bg:#FBF1DE; --green-bg:#E3F1E9;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:var(--cond);font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,40px)}
+h3{font-size:20px;line-height:1.3;margin:0 0 8px;font-weight:600}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
 [hidden]{display:none!important}
-footer{border-top:1px solid #dce3e9;margin-top:40px;padding:24px 0;color:#516377;font-size:15px}
-.pill{display:inline-block;background:#e7eef2;border-radius:6px;padding:3px 9px;font-size:13px;margin:0 6px 6px 0}
-label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
-input,textarea{width:100%;padding:10px 12px;border:1px solid #aebec8;border-radius:8px;font:inherit;background:#fbfcfd;color:#17283b}
-input:focus,textarea:focus{outline:3px solid #b87d20;outline-offset:1px;border-color:#08776c}
+
+/* ---------- top bar ---------- */
+.top{background:var(--field);color:var(--on-field)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.top strong{font-family:var(--cond);font-size:19px;font-weight:600;letter-spacing:.01em}
+.top nav a{color:var(--on-field);text-decoration:none;margin-left:22px;font-size:15px}
+.top nav a:hover{text-decoration:underline}
+
+/* ---------- hero ---------- */
+.hero{background:var(--field);color:var(--on-field);padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.who{display:flex;gap:18px;align-items:center;margin-bottom:26px}
+.who img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid rgba(230,238,240,.35);flex:none}
+.who span{display:block;color:var(--on-field-muted);font-size:15px}
+.hero h1{font-size:clamp(44px,6.4vw,72px);color:#fff}
+.position{font-family:var(--cond);font-size:clamp(22px,2.6vw,28px);font-weight:500;color:#BFE3DA;margin:10px 0 22px}
+.hero p{max-width:34em;font-size:18px}
+.hero a{color:#BFE3DA}
+.links{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:22px}
+.btn{display:inline-block;font:600 15px/1 var(--sans);padding:12px 18px;border-radius:6px;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.hero .btn-light{background:#E6EEF0;color:var(--field);text-decoration:none}
+.hero .btn-light:hover{background:#fff}
+
+/* status board: the one memorable element */
+.board{margin:0;background:var(--surface);color:var(--ink);border-radius:10px;padding:22px 22px 16px;box-shadow:0 1px 0 rgba(255,255,255,.08),0 18px 40px -18px rgba(0,0,0,.55)}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.board-head h2{font-size:21px;font-family:var(--sans);font-weight:600;letter-spacing:0}
+.board-head small{color:var(--muted);font-size:13px;font-style:italic}
+.board table{width:100%;border-collapse:collapse;font-size:14.5px}
+.board th{text-align:left;font-weight:500;color:var(--muted);font-size:13px;padding:6px 8px 8px 0;border-bottom:1px solid var(--line)}
+.board td{padding:11px 8px 11px 0;border-bottom:1px solid #E7ECE9;vertical-align:top}
+.board tr:last-child td{border-bottom:0}
+.board td:first-child{font-weight:500;width:38%}
+.verdict{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#EEF1EF;color:var(--muted)}
+.verdict::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.verdict.green{background:var(--green-bg);color:var(--green)}
+.verdict.amber{background:var(--amber-bg);color:#8A5E10}
+.hero .board-foot{font-size:14px;max-width:none;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.evidence-missing{color:#8A5E10}
+
+/* ---------- proof figures ---------- */
+.proof{background:var(--field-2);color:var(--on-field)}
+.proof .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fig{padding:26px 24px 28px 0}
+.fig+.fig{border-left:1px solid rgba(230,238,240,.16);padding-left:24px}
+.fig b{display:block;font-family:var(--cond);font-weight:600;font-size:clamp(36px,4.4vw,50px);line-height:1;color:#fff;margin-bottom:8px}
+.fig span{font-size:15.5px;color:var(--on-field-muted)}
+
+/* ---------- sections ---------- */
+section{padding:72px 0 8px}
+.section-intro{max-width:40em;color:var(--muted);margin:12px 0 28px}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);margin-top:28px}
+.principle{padding:22px 26px 6px 0}
+.principle+.principle{padding-left:26px;border-left:1px solid var(--line)}
+.principle h3{font-family:var(--cond);font-size:26px;font-weight:600;line-height:1.15;margin-bottom:12px}
+.principle p{font-size:16px;color:#2F3D48}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filters button{font:500 14.5px/1 var(--sans);padding:9px 14px;border-radius:999px;border:1px solid #B9C4BF;background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* work list */
+.work{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.work:last-child{border-bottom:1px solid var(--line)}
+.work-meta .kind{display:block;font-weight:600;font-size:15px}
+.work-meta .scale{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.work-body h3{font-size:22px}
+.work-body > p{max-width:44em}
+details{margin-top:4px;max-width:46em}
+summary{cursor:pointer;color:var(--teal);font-weight:500;font-size:15.5px;list-style:none;display:inline-flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;font-size:14px;line-height:1}
+details[open] summary::before{content:"−"}
+details[open] summary{margin-bottom:14px}
+dl{margin:14px 0 0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 18px;font-size:15.5px}
+dt{font-weight:600;color:var(--ink)}
+dd{margin:0;color:#2F3D48}
+dd.part{background:#E8F1EE;border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 6px 6px 0}
+
+/* code list */
+.code{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:28px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.code:last-child{border-bottom:1px solid var(--line)}
+.code .name{font-family:var(--cond);font-weight:600;font-size:26px;line-height:1.1}
+.code .area{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.code p{margin:0 0 6px;max-width:42em}
+.code .repo{font-weight:500;font-size:15.5px;white-space:nowrap}
+
+/* timeline */
+.background{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;margin-top:28px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 22px 24px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--teal)}
+.timeline li:first-child::before{background:var(--teal)}
+.timeline .when{display:block;font-size:14.5px;color:var(--muted)}
+.timeline .what{display:block;font-weight:600}
+.timeline .where{display:block;font-size:15.5px;color:#2F3D48}
+.quals h3{font-size:18px;margin-top:0}
+.quals ul{margin:0 0 22px;padding-left:18px}
+.quals li{margin-bottom:4px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;margin-top:28px;padding-bottom:72px}
+label{display:block;font-size:15px;font-weight:600;margin:16px 0 6px}
+label:first-child{margin-top:0}
+input,textarea{width:100%;padding:11px 12px;border:1px solid #B9C4BF;border-radius:6px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid var(--amber);outline-offset:1px;border-color:var(--teal)}
 textarea{resize:vertical}
-button.primary{margin-top:16px;background:#10263b;color:white;border-color:#10263b;padding:11px 20px;border-radius:8px;font-weight:600}
-button.primary:hover{background:#08665f;border-color:#08665f}
-#formNote{margin-top:10px}
-@media(max-width:640px){.hero img{width:130px;height:130px}header{padding:32px 0}}
+.btn-dark{background:var(--ink);color:#fff;margin-top:18px}
+.btn-dark:hover{background:var(--teal)}
+#formNote{font-size:14.5px;color:var(--muted);margin-top:12px}
+.direct p{margin-bottom:8px}
 
-.btn-pdf{display:inline-block;margin-top:18px;background:#08776c;color:#fff;border:0;
-  padding:11px 20px;border-radius:24px;font:inherit;font-weight:600;cursor:pointer}
-.btn-pdf:hover{background:#0a8d80}
+footer{background:var(--field);color:var(--on-field-muted);font-size:15px}
+footer .wrap{padding-top:22px;padding-bottom:22px}
 
+/* one load moment: the board resolves status against evidence */
+@media (prefers-reduced-motion:no-preference){
+  .js .verdict{animation:resolve .4s ease-out both}
+  .js tr:nth-child(1) .verdict{animation-delay:.5s}
+  .js tr:nth-child(2) .verdict{animation-delay:.9s}
+  .js tr:nth-child(3) .verdict{animation-delay:1.3s}
+  .js tr:nth-child(4) .verdict{animation-delay:1.7s}
+  @keyframes resolve{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero .wrap,.background,.contact{grid-template-columns:1fr;gap:36px}
+  .principles{grid-template-columns:1fr}
+  .principle+.principle{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .work,.code{grid-template-columns:1fr;gap:10px}
+  .code .repo{justify-self:start}
+}
+@media (max-width:620px){
+  .wrap{padding:0 20px}
+  .top nav a{margin:0 16px 0 0}
+  .proof .wrap{grid-template-columns:1fr}
+  .fig+.fig{border-left:0;padding-left:0;border-top:1px solid rgba(230,238,240,.16)}
+  .board{padding:16px 14px 12px}
+  .board table,.board tbody,.board tr,.board td{display:block;width:100%}
+  .board thead{display:none}
+  .board tr{padding:10px 0;border-bottom:1px solid #E7ECE9}
+  .board tr:last-child{border-bottom:0}
+  .board td{border:0;padding:2px 0}
+  .board td:first-child{width:auto}
+  .board td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+  dl{grid-template-columns:1fr;gap:4px}
+  dt{margin-top:8px}
+}
+
+/* ---------- print / PDF ---------- */
 @media print{
   @page{size:A4;margin:14mm}
-  html,body{background:#fff!important;color:#000!important;font-size:10.5pt}
-  nav,.filters,#contact form,.btn-pdf,footer a{display:none!important}
-  header{background:#fff!important;color:#000!important;padding:0 0 12pt;border-bottom:2pt solid #08776c}
-  header a,header .eyebrow{color:#08776c!important}
-  main,.wrap{padding:0;max-width:none}
-  .hero img{width:110px;height:110px;border-color:#dce3e9}
-  h1{font-size:28pt;margin:4pt 0}
-  h2{font-size:15pt;margin:16pt 0 4pt;break-after:avoid}
-  h3{font-size:11.5pt}
-  .lead{font-size:12pt}
-  .grid{display:block}
-  .card{break-inside:avoid;page-break-inside:avoid;border:1pt solid #c9d4dd;margin:0 0 8pt;padding:10pt}
-  .item[hidden]{display:block!important}   /* print every card, whatever filter is on */
-  .role{background:#f2f6f6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  a{text-decoration:none;color:#000!important}
-  #projects .card a[href]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#516377}
-  #contact::after{content:"kamranshafafi.github.io/kamranshafafi  ·  kamranshafafi@gmail.com";
-    display:block;font-size:10pt;color:#516377}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .top,.links,.filters,form,#formNote,footer,.board,.section-intro{display:none!important}
+  .top,.hero,.proof{background:#fff!important;color:#000!important}
+  .hero{padding:0 0 10pt;border-bottom:2pt solid var(--teal)}
+  .hero .wrap,.background,.contact{display:block}
+  .hero h1{color:#000;font-size:26pt}
+  .position{color:var(--teal)}
+  .who img{width:70px;height:70px}
+  .who span{color:#444}
+  .proof .wrap{display:flex;gap:14pt}
+  .fig{padding:8pt 0;border:0!important}
+  .fig b{color:#000;font-size:20pt}
+  .fig span{color:#333}
+  section{padding:14pt 0 0}
+  h2{font-size:16pt;break-after:avoid}
+  .principles{display:block;border-top:1pt solid #000}
+  .principle{padding:6pt 0!important;border:0!important}
+  .principle h3{font-size:12pt}
+  .work,.code{display:block;padding:8pt 0}
+  .code,.work-meta,.work-body h3,dl{break-inside:avoid}
+  .work-body h3{break-after:avoid}
+  .item[hidden]{display:block!important}
+  #delivery summary{display:none}
+  #projects details{display:none}
+  dd.part{background:#f2f6f5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:#000;text-decoration:none}
+  .code .repo::after{content:" (" attr(href) ")";font-size:8.5pt;color:#444}
+  .contact::after{content:"kamranshafafi.github.io/kamranshafafi   kamranshafafi@gmail.com";display:block;font-size:10pt;color:#444}
 }
 </style>
 </head>
 <body>
 
-<nav>
-  <strong>KAMRAN SHAFAFI</strong>
-  <div>
-    <a href="#delivery">Delivery</a>
-    <a href="#projects">Engineering</a>
-    <a href="#background">Background</a>
-    <a href="#contact">Contact</a>
+<div class="top">
+  <div class="wrap">
+    <strong>Kamran Shafafi</strong>
+    <nav aria-label="Sections">
+      <a href="#principles">How I work</a>
+      <a href="#delivery">Work</a>
+      <a href="#projects">Code</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
-</nav>
+</div>
 
-<header>
-  <div class="wrap hero">
-    <img src="kamran-shafafi.jpg" alt="Kamran Shafafi" width="180" height="180">
+<header class="hero">
+  <div class="wrap">
     <div>
-      <div class="eyebrow">Porto, Portugal</div>
+      <div class="who">
+        <img src="kamran-shafafi.jpg" alt="Kamran Shafafi" width="96" height="96">
+        <div><span>Porto, Portugal</span><span>PhD, Electrical and Computer Engineering</span></div>
+      </div>
       <h1>Kamran Shafafi</h1>
-      <p class="lead">Technology and program leadership, applied AI, data science and data governance.</p>
-      <p>I lead data and AI work at the point where it has to survive contact with production — and I build and evaluate the systems myself, which is how I know what to ask of the people who do.</p>
-      <a href="https://www.linkedin.com/in/kamranshafafi">LinkedIn</a> &nbsp;·&nbsp;
-      <a href="https://github.com/kamranshafafi">GitHub</a> &nbsp;·&nbsp;
-      <a href="mailto:kamranshafafi@gmail.com">Email</a>
-      <div><button type="button" class="btn-pdf" id="pdfBtn">Download as PDF</button></div>
+      <p class="position">Program lead for AI and data delivery</p>
+      <p>I run programs that have to work outside the lab, across many organizations, and I build the AI parts myself. That is how I know which status reports to believe.</p>
+      <div class="links">
+        <a class="btn btn-light" href="mailto:kamranshafafi@gmail.com">Email me</a>
+        <a href="https://www.linkedin.com/in/kamranshafafi">LinkedIn</a>
+        <a href="https://github.com/kamranshafafi">GitHub</a>
+        <a href="#" id="pdfBtn">Download as PDF</a>
+      </div>
     </div>
+
+    <figure class="board" aria-label="Illustration of a weekly status checked against evidence">
+      <div class="board-head">
+        <h2>Weekly status, checked against evidence</h2>
+        <small>Illustration</small>
+      </div>
+      <table>
+        <thead><tr><th>Item</th><th>Reported</th><th>Evidence found</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Field trial data delivered</td><td data-l="Reported">On track</td><td data-l="Evidence">Signed delivery report</td><td><span class="verdict green">Green</span></td></tr>
+          <tr><td>Edge-to-cloud integration</td><td data-l="Reported">On track</td><td data-l="Evidence" class="evidence-missing">No test result</td><td><span class="verdict amber">Amber</span></td></tr>
+          <tr><td>Dependency between two partners</td><td data-l="Reported">Not tracked</td><td data-l="Evidence" class="evidence-missing">Found in meeting notes</td><td><span class="verdict amber">Amber</span></td></tr>
+          <tr><td>Data management plan update</td><td data-l="Reported">Done</td><td data-l="Evidence">Approved version</td><td><span class="verdict green">Green</span></td></tr>
+        </tbody>
+      </table>
+      <p class="board-foot">How my evidence pipeline reads a weekly report. An item stays green only when something supports it, and a person reviews every result before it goes out.</p>
+    </figure>
   </div>
 </header>
 
+<div class="proof">
+  <div class="wrap">
+    <div class="fig"><b>20M+</b><span>customer lines moved onto one platform across 33 companies</span></div>
+    <div class="fig"><b>1,000+</b><span>sites rolled out, with automation that removed 70% of manual work</span></div>
+    <div class="fig"><b>30+</b><span>organizations in 10+ countries coordinated today, 95% on time</span></div>
+  </div>
+</div>
+
 <main>
 
-<section>
-  <div class="grid">
-    <div class="card"><div class="metric">20M+</div><div>customer records migrated onto a single platform across 33 operating companies</div></div>
-    <div class="card"><div class="metric">1,000+</div><div>sites rolled out, with automation that removed 70% of manual intervention</div></div>
-    <div class="card"><div class="metric">30+</div><div>organizations in 10+ countries coordinated today, at 95% on-time delivery</div></div>
+<section id="principles">
+  <div class="wrap">
+    <h2>How I work</h2>
+    <div class="principles">
+      <div class="principle">
+        <h3>Green only with evidence.</h3>
+        <p>Thirty-three company leads all reported on track, and nobody could check it. I made status depend on a signed document, a test result or a completed migration. Half the program turned amber overnight. From then on, delays were chains we could manage.</p>
+      </div>
+      <div class="principle">
+        <h3>An interface is a deliverable.</h3>
+        <p>Two workstreams were on schedule for months and failed together at integration, because the handoff between them belonged to nobody. Every boundary now gets one owner, an agreed specification and a test that has to pass on both sides.</p>
+      </div>
+      <div class="principle">
+        <h3>A migration is finished when the money is proven.</h3>
+        <p>Not when the switch is flipped. Thirty-three times, control totals and shadow billing had to match before a company could cut over, with rollback ready and support until the first clean billing cycle.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="delivery">
-  <h2>Delivery</h2>
-  <p class="intro">Platforms and programs I have led or currently lead. Scale, constraints, and what changed.</p>
+  <div class="wrap">
+    <h2>Work</h2>
+    <p class="section-intro">Platforms and programs I have led or lead today. Open any item for my part, the method and the stack.</p>
 
-  <div class="filters" aria-label="Filter delivery work">
-    <button aria-pressed="true" data-filter="all" data-group="d">All</button>
-    <button aria-pressed="false" data-filter="platform" data-group="d">Platforms &amp; data</button>
-    <button aria-pressed="false" data-filter="robotics" data-group="d">Robotics &amp; sensing</button>
-    <button aria-pressed="false" data-filter="ai" data-group="d">AI in production</button>
-    <button aria-pressed="false" data-filter="gov" data-group="d">Data &amp; AI governance</button>
-  </div>
+    <div class="filters" role="group" aria-label="Filter work">
+      <button aria-pressed="true" data-filter="all" data-group="d">All</button>
+      <button aria-pressed="false" data-filter="ai" data-group="d">AI in the field</button>
+      <button aria-pressed="false" data-filter="gov" data-group="d">Data and AI governance</button>
+      <button aria-pressed="false" data-filter="platform" data-group="d">Platforms and data</button>
+      <button aria-pressed="false" data-filter="robotics" data-group="d">Robotics and sensing</button>
+    </div>
 
-  <div class="grid">
-
-    <article class="card item" data-group="d" data-kind="platform gov">
-      <div class="eyebrow">Platform</div>
-      <h3>One billing and customer platform for 33 companies</h3>
-      <p>Thirty-three operating companies ran a mix of manual records, scattered databases and systems from different vendors. Customers were duplicated and some were billed twice. We replaced all of it with one platform on a single database, separated by company so each kept its own finances, serving more than 20 million lines across prepaid and postpaid.</p>
-      <p>I led the program and owned the platform: a team of over 100, more than three years, migrating company by company. Every migration was proven with control totals and parallel runs before cutover. Delivered ahead of schedule overall, with zero regulatory incidents.</p>
-      <p class="method"><b>Method</b>Identity resolution and deduplication across 33 source systems &middot; control totals and parallel-run reconciliation as the evidence for every cutover &middot; ownership kept separate per company inside one database, which is a data governance problem before it is a technical one</p>
-      <p class="tech">Oracle · internal cloud · mediation, provisioning, banking and ERP integration</p>
+    <article class="work item" data-group="d" data-kind="ai gov">
+      <div class="work-meta"><span class="kind">Applied AI</span><span class="scale">Reporting across 30+ organizations</span></div>
+      <div class="work-body">
+        <h3>An AI pipeline that checks reported progress against evidence</h3>
+        <p>Status reporting across thirty organizations took days and still missed things. I built a pipeline in Python over commercial and self-hosted language models that reads partner reports, meeting records and correspondence, drafts the weekly status, extracts actions with owners and dates, and flags progress that has nothing supporting it.</p>
+        <details>
+          <summary>My part, method and stack</summary>
+          <p>It runs with a second model as judge, human review before anything is used, and a fallback when confidence is low. When an upstream model update silently changed the output, I pinned the version and added an evaluation gate before any future switch. It has caught an item reported on track with no evidence behind it, and an untracked dependency between two organizations.</p>
+          <dl>
+            <dt>Method</dt><dd>Retrieval over partner reports and correspondence; structured extraction of actions, owners and dates; a second model as judge; confidence thresholds with human review; version-pinned evaluation gates. These are the controls an AI governance framework asks for, running in a real workflow.</dd>
+            <dt>Stack</dt><dd>Python, LLM orchestration, retrieval, evaluation gates, human oversight</dd>
+          </dl>
+        </details>
+      </div>
     </article>
 
-    <article class="card item" data-group="d" data-kind="platform gov">
-      <div class="eyebrow">Payments</div>
-      <h3>One integration layer, four payment channels, 20+ banks</h3>
-      <p>Customers paid at counters, on the web, at ATMs and in banking apps. Rather than four separate integrations, we built one layer connecting more than twenty banks over a mix of SOAP, REST and daily file transfer. Banks sent a real-time notice per payment plus a daily settlement file.</p>
-      <p>An idempotency key stopped any payment being posted twice. Reconciliation matched every bank's file automatically each day, so only exceptions reached a person.</p>
-      <p class="role"><b>My part</b>I owned the integration layer and the controls on it: one contract for every bank instead of twenty sets of bespoke code, and the rule that no payment can post twice however often it is retried. Money moving between organizations is where a reconciliation gap turns into a customer complaint and a regulator question, so the daily match was designed to need a person only for the exceptions.</p>
-      <p class="method"><b>Method</b>Idempotency keys for exactly-once posting &middot; automated daily matching of bank settlement files, exceptions only to a person</p>
-      <p class="tech">SOAP · REST · SFTP · idempotency · daily reconciliation</p>
+    <article class="work item" data-group="d" data-kind="robotics ai">
+      <div class="work-meta"><span class="kind">Data-driven program</span><span class="scale">15 partners, €4.0M</span></div>
+      <div class="work-body">
+        <h3>Robotics and real-time situational awareness for disaster response</h3>
+        <p>Ground and aerial robots working together in hazardous environments, combined with enhanced vision, multi-technology communications and laser-based charging into one real-time picture, with data-driven optimization and an API first responders can use. Validated in three field pilots: peri-urban, mountain and wildfire.</p>
+        <details>
+          <summary>My part, method and stack</summary>
+          <p>The program targets a 60% reduction in operation time and a 95% reduction in false positives from sensor readings.</p>
+          <dl>
+            <dt>My part</dt><dd class="part">Technical lead for the computer vision and machine learning work. I designed the architecture, wrote and reviewed the code, and took ML-based obstacle detection from point clouds and camera images from prototype to field deployment. I also turned the headline requirement, real-time situational awareness, into defined options with written acceptance criteria, and made every integration boundary a deliverable with one owner and a contract test that had to pass on both sides.</dd>
+            <dt>Method</dt><dd>ML-based obstacle detection from point clouds and camera images; computer vision for detection in degraded conditions; multi-sensor fusion into one situational picture; data-driven optimization of communication and charging</dd>
+            <dt>Stack</dt><dd>UGV and UAV cooperation, computer vision, resilient communications</dd>
+          </dl>
+        </details>
+      </div>
     </article>
 
-    <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Retail operations</div>
-      <h3>Order fulfillment across a national network of centers</h3>
-      <p>Equipment sold online and in sales centers had to be fulfilled from somewhere. The system held real-time stock for every center and chose the fulfilling center automatically from stock and the customer's location, then reduced stock and recorded the sale.</p>
-      <p>I owned the integration points — payments into the order system, and the billing platform into finance — which is where most of the failures lived: payments taken with no order created, and refunds that had to match an original transaction.</p>
-      <p class="method"><b>Method</b>Rule-based fulfillment sourcing from live stock and customer location &middot; transaction matching for refunds</p>
-      <p class="tech">Real-time inventory · order sourcing · refunds and reconciliation</p>
+    <article class="work item" data-group="d" data-kind="robotics ai">
+      <div class="work-meta"><span class="kind">Data-driven program</span><span class="scale">€8.9M</span></div>
+      <div class="work-body">
+        <h3>Sensor fusion: radio and computer vision</h3>
+        <p>At higher frequencies, links depend on line of sight, so cameras can predict when an obstacle is about to break a connection and help build the 3D maps that positioning needs. Running the other way, radio data makes vision robust against occlusion and poor light.</p>
+        <details>
+          <summary>My part, method and stack</summary>
+          <p>The toolset includes vision-assisted antennas and base stations, a radio and vision simulator and a 3D environment modeler, with open datasets for the research community.</p>
+          <dl>
+            <dt>My part</dt><dd class="part">Technical lead on the vision-radio work. I designed the architecture, wrote and reviewed the code, and delivered multimodal machine learning that combines video, radio and sensing data, from prototype to field deployment, with agreed data formats and interfaces between the radio and vision teams.</dd>
+            <dt>Method</dt><dd>Multimodal machine learning over video, radio and sensing data; vision-aided prediction of link blockage; radio and vision sensor fusion; 3D environment reconstruction; open datasets released for reuse</dd>
+            <dt>Stack</dt><dd>Integrated sensing and communication, computer vision, 6G</dd>
+          </dl>
+        </details>
+      </div>
     </article>
 
-    <article class="card item" data-group="d" data-kind="platform ai">
-      <div class="eyebrow">Infrastructure</div>
-      <h3>Nationwide rollout and operations automation</h3>
-      <p>A three-year rollout across more than a thousand sites with a team of 50 to 100, covering access, core transport, data center and site networks. After configuration errors at go-live, we introduced standard templates and staging, which removed a recurring class of failure.</p>
-      <p>Alongside it, an automation platform cut manual intervention by 70% through faster site configuration and activation, fewer field visits and quicker fault resolution. A machine-learning model for capacity planning improved planning accuracy by 40%.</p>
-      <p class="role"><b>My part</b>I ran the rollout and the operations work that followed it, with a team of 50 to 100 over three years. After configuration errors at go-live I made templates and a staging step mandatory rather than advisory, which is what removed the recurring failure. I did not build the forecasting model myself; I set what it had to predict and how we would know it was working.</p>
-      <p class="method"><b>Method</b>Supervised machine learning for capacity forecasting &middot; template-driven configuration with staged rollout to remove a recurring class of failure</p>
-      <p class="tech">Network rollout · operations automation · ML capacity planning</p>
+    <article class="work item" data-group="d" data-kind="platform gov">
+      <div class="work-meta"><span class="kind">Platform</span><span class="scale">20M+ lines, 33 companies</span></div>
+      <div class="work-body">
+        <h3>One billing and customer platform for 33 companies</h3>
+        <p>Thirty-three operating companies ran manual records, scattered databases and systems from different vendors. Customers were duplicated and some were billed twice. We replaced all of it with one platform on a single database, separated by company so each kept its own finances, serving more than 20 million prepaid and postpaid lines.</p>
+        <details>
+          <summary>My part, method and stack</summary>
+          <dl>
+            <dt>My part</dt><dd class="part">I led the program and owned the platform: a team of over 100, more than three years, migrating company by company. Every migration was proven with control totals and parallel runs before cutover. Delivered ahead of schedule overall, with zero regulatory incidents.</dd>
+            <dt>Method</dt><dd>Identity resolution and matching rules for one master record per customer; control totals and parallel-run reconciliation as the evidence for every cutover; ownership kept separate per company inside one database, which is a data governance problem before it is a technical one</dd>
+            <dt>Stack</dt><dd>Oracle, internal cloud, mediation, provisioning, banking and ERP integration</dd>
+          </dl>
+        </details>
+      </div>
     </article>
 
-    <article class="card item" data-group="d" data-kind="ai gov">
-      <div class="eyebrow">Applied AI</div>
-      <h3>An AI pipeline that checks reported progress against evidence</h3>
-      <p>Status reporting across thirty organizations consumed days and still missed things. I built a pipeline in Python over commercial and self-hosted language models that reads partner reports, meeting records and correspondence, drafts the weekly status, extracts actions with owners and dates, and flags where reported progress has nothing supporting it.</p>
-      <p>It runs with a second model as judge, human review before anything is used, and a fallback when confidence is low. When an upstream model update silently changed output quality, I pinned the version and added an evaluation gate before any future switch. It has caught an item reported on track with no evidence behind it, and an untracked dependency between two organizations.</p>
-      <p class="method"><b>Method</b>Retrieval over partner reports and correspondence &middot; structured extraction of actions, owners and dates &middot; a second model as judge &middot; confidence thresholds with human review and version-pinned evaluation gates. These are the controls an AI governance framework asks for, running in a real workflow rather than written in a policy.</p>
-      <p class="tech">Python · LLM orchestration · retrieval · evaluation gates · human oversight</p>
+    <article class="work item" data-group="d" data-kind="platform gov">
+      <div class="work-meta"><span class="kind">Payments</span><span class="scale">20+ banks, four channels</span></div>
+      <div class="work-body">
+        <h3>One integration layer for every bank and payment channel</h3>
+        <p>Customers paid at counters, on the web, at ATMs and in banking apps. Instead of four separate integrations, we built one layer connecting more than twenty banks over SOAP, REST and daily file transfer, with a real-time notice per payment and a daily settlement file.</p>
+        <details>
+          <summary>My part, method and stack</summary>
+          <dl>
+            <dt>My part</dt><dd class="part">I owned the integration layer and the controls on it: one contract for every bank instead of twenty sets of bespoke code, and the rule that no payment can post twice however often it is retried. Reconciliation matched every bank's file automatically each day, so only exceptions reached a person.</dd>
+            <dt>Method</dt><dd>Idempotency keys for exactly-once posting; automated daily matching of bank settlement files, with exceptions only to a person</dd>
+            <dt>Stack</dt><dd>SOAP, REST, SFTP, daily reconciliation</dd>
+          </dl>
+        </details>
+      </div>
     </article>
 
-    <article class="card item" data-group="d" data-kind="robotics ai">
-      <div class="eyebrow">Data-driven program · 15 partners</div>
-      <h3>Robotics and real-time situational awareness for disaster response</h3>
-      <p>Ground and aerial robots working together in hazardous environments, combined with enhanced vision, multi-technology communications and laser-based charging into one real-time situational awareness infrastructure, with data-driven optimization models and an API first responders can actually use.</p>
-      <p>Validated across three field pilots in different terrain — peri-urban, mountain and wildfire. The program targets a 60% reduction in operation time and a 95% reduction in false positives from sensor readings.</p>
-      <p class="role"><b>My part</b>Technical lead for the computer vision and machine learning work. I designed the architecture, wrote and reviewed the code, and took ML-based obstacle detection from point clouds and camera images from prototype to field deployment. I also turned the headline requirement, real-time situational awareness, into defined options with written acceptance criteria, and made every integration boundary a deliverable with one owner and a contract test that had to pass on both sides.</p>
-      <p class="method"><b>Method</b>ML-based obstacle detection from point clouds and camera images &middot; computer vision for detection in degraded conditions &middot; multi-sensor fusion into one situational picture &middot; data-driven optimization of communication and charging</p>
-      <p class="tech">UGV–UAV cooperation · computer vision · resilient communications · €4.0M</p>
+    <article class="work item" data-group="d" data-kind="platform ai">
+      <div class="work-meta"><span class="kind">Infrastructure</span><span class="scale">1,000+ sites, three years</span></div>
+      <div class="work-body">
+        <h3>Nationwide rollout and operations automation</h3>
+        <p>A three-year rollout across more than a thousand sites with a team of 50 to 100, covering access, core transport, data center and site networks. An automation platform cut manual intervention by 70%, and a machine-learning model for capacity planning improved planning accuracy by 40%.</p>
+        <details>
+          <summary>My part, method and stack</summary>
+          <dl>
+            <dt>My part</dt><dd class="part">I ran the rollout and the operations work that followed it. After configuration errors at go-live I made standard templates and a staging step mandatory rather than advisory, which removed a recurring class of failure. The 70% came from faster site configuration, fewer field visits and quicker fault fixing.</dd>
+            <dt>Method</dt><dd>Supervised machine learning for capacity forecasting; template-driven configuration with staged rollout</dd>
+            <dt>Stack</dt><dd>Network rollout, operations automation, ML capacity planning</dd>
+          </dl>
+        </details>
+      </div>
     </article>
 
-    <article class="card item" data-group="d" data-kind="robotics">
-      <div class="eyebrow">Data-driven program · 20 partners, 12 countries</div>
-      <h3>A drone fleet one pilot can run</h3>
-      <p>Today each drone needs its own pilot, which puts a hard ceiling on what a response team can do. The program built an integrated platform letting a single pilot operate a fleet on multiple synchronised missions, delivering situational awareness and communication services to first responders.</p>
-      <p>The platform moves drone control out of the hands of the people working the incident, so operational managers can make mission decisions instead. Measured on total mission time, cost and effectiveness, not deployment time alone.</p>
-      <p class="role"><b>My part</b>Technical coordination across twenty partners in twelve countries, with no shared reporting line. My work was the dependencies between organizations: what each one owed the others, by when, and in what form.</p>
-      <p class="method"><b>Method</b>Mission planning and scheduling across a fleet &middot; decision support that moves control from pilots to operational managers</p>
-      <p class="tech">Multi-UAS operations · search and rescue · forest fire response · €8M</p>
+    <article class="work item" data-group="d" data-kind="platform">
+      <div class="work-meta"><span class="kind">Retail operations</span><span class="scale">National network of centers</span></div>
+      <div class="work-body">
+        <h3>Order fulfillment across a national network of centers</h3>
+        <p>Equipment sold online and in sales centers had to be fulfilled from somewhere. The system held real-time stock for every center and chose the fulfilling center automatically from stock and the customer's location.</p>
+        <details>
+          <summary>My part, method and stack</summary>
+          <dl>
+            <dt>My part</dt><dd class="part">I led the stock and center-selection part and owned the integration points: payments into the order system, and billing into finance. That is where most failures lived, such as payments taken with no order created, and refunds that had to match an original transaction.</dd>
+            <dt>Method</dt><dd>Rule-based fulfillment sourcing from live stock and customer location; transaction matching for refunds</dd>
+            <dt>Stack</dt><dd>Real-time inventory, order sourcing, refunds and reconciliation</dd>
+          </dl>
+        </details>
+      </div>
     </article>
 
-    <article class="card item" data-group="d" data-kind="platform">
-      <div class="eyebrow">Data-driven program · 35 organizations</div>
-      <h3>Portable connectivity for port logistics</h3>
-      <p>A major port runs a private 5G network that does not reach its whole area, leaving zones with weak signal or none. We demonstrated a mobile 5G cell — effectively a portable base station that can be mounted in a car, a boat or a robot — to extend coverage where the fixed infrastructure does not reach.</p>
-      <p>Built on an open architecture, O-RAN, within a national program on digital transition for transport and logistics.</p>
-      <p class="role"><b>My part</b>Coordinating the demonstration itself: scope, the partners involved, and the schedule for getting a working trial into a live port environment rather than a lab.</p>
-      <p class="method"><b>Method</b>Coverage measurement and gap analysis over the port area &middot; open radio access architecture for a relocatable cell</p>
-      <p class="tech">O-RAN · private 5G · port logistics</p>
+    <article class="work item" data-group="d" data-kind="robotics">
+      <div class="work-meta"><span class="kind">Data-driven program</span><span class="scale">20 partners, 12 countries, €8M</span></div>
+      <div class="work-body">
+        <h3>A drone fleet one pilot can run</h3>
+        <p>Each drone normally needs its own pilot, which caps what a response team can do. The program built a platform letting a single pilot operate a fleet on several synchronized missions, so operational managers make mission decisions instead of pilots.</p>
+        <details>
+          <summary>My part, method and stack</summary>
+          <dl>
+            <dt>My part</dt><dd class="part">Technical coordination across twenty partners in twelve countries, with no shared reporting line. My work was the dependencies between organizations: what each one owed the others, by when, and in what form.</dd>
+            <dt>Method</dt><dd>Mission planning and scheduling across a fleet; decision support that moves control from pilots to operational managers</dd>
+            <dt>Stack</dt><dd>Multi-UAS operations, search and rescue, forest fire response</dd>
+          </dl>
+        </details>
+      </div>
     </article>
 
-    <article class="card item" data-group="d" data-kind="robotics ai">
-      <div class="eyebrow">Data-driven program</div>
-      <h3>Sensor fusion: radio and computer vision</h3>
-      <p>Radio and vision have been separate fields. At higher frequencies, links depend on line of sight, so cameras can predict when an obstacle is about to break a connection and help build the 3D maps that position estimation needs. Running the other way, radio data makes vision robust against occlusion and poor light.</p>
-      <p>The toolset includes vision-assisted antennas and base stations, a radio–vision simulator and a 3D environment modeller, with open datasets for the research community.</p>
-      <p class="role"><b>My part</b>Technical lead on the vision-radio work. I designed the architecture, wrote and reviewed the code, and delivered multimodal machine learning that combines video, radio and sensing data, from prototype to field deployment, with agreed data formats and interfaces between the radio and vision teams.</p>
-      <p class="method"><b>Method</b>Multimodal machine learning over video, radio and sensing data &middot; vision-aided prediction of link blockage &middot; radio and vision sensor fusion &middot; 3D environment reconstruction &middot; open datasets released for reuse</p>
-      <p class="tech">Integrated sensing and communication · computer vision · 6G · €8.9M</p>
+    <article class="work item" data-group="d" data-kind="platform">
+      <div class="work-meta"><span class="kind">Data-driven program</span><span class="scale">35 organizations</span></div>
+      <div class="work-body">
+        <h3>Portable connectivity for port logistics</h3>
+        <p>A major port's private 5G network did not reach its whole area. We demonstrated a mobile 5G cell, a portable base station that can ride in a car, a boat or a robot, to extend coverage where fixed infrastructure does not reach.</p>
+        <details>
+          <summary>My part, method and stack</summary>
+          <dl>
+            <dt>My part</dt><dd class="part">Coordinating the demonstration itself: scope, the partners involved, and the schedule for getting a working trial into a live port rather than a lab.</dd>
+            <dt>Method</dt><dd>Coverage measurement and gap analysis over the port area; open radio access architecture for a relocatable cell</dd>
+            <dt>Stack</dt><dd>O-RAN, private 5G, port logistics</dd>
+          </dl>
+        </details>
+      </div>
     </article>
-
   </div>
 </section>
 
 <section id="projects">
-  <h2>Engineering</h2>
-  <p class="intro">Public code. Each repository holds the implementation, the scenario and configuration files, and the scripts that reproduce the reported numbers.</p>
+  <div class="wrap">
+    <h2>Code</h2>
+    <p class="section-intro">Public repositories. Each holds the implementation, the scenario files and the scripts that reproduce the reported numbers.</p>
 
-  <div class="filters" aria-label="Filter engineering projects">
-    <button aria-pressed="true" data-filter="all" data-group="p">All</button>
-    <button aria-pressed="false" data-filter="ml" data-group="p">Machine learning</button>
-    <button aria-pressed="false" data-filter="cv" data-group="p">Computer vision</button>
-    <button aria-pressed="false" data-filter="opt" data-group="p">Optimization</button>
-  </div>
+    <div class="filters" role="group" aria-label="Filter code">
+      <button aria-pressed="true" data-filter="all" data-group="p">All</button>
+      <button aria-pressed="false" data-filter="ml" data-group="p">Machine learning</button>
+      <button aria-pressed="false" data-filter="cv" data-group="p">Computer vision</button>
+      <button aria-pressed="false" data-filter="opt" data-group="p">Optimization</button>
+    </div>
 
-  <div class="grid">
-
-    <article class="card item" data-group="p" data-kind="opt ml">
-      <div class="eyebrow">Decision systems</div>
-      <h3>TAPRA</h3>
-      <p>Decides every slot where to move a limited fleet and how to split capacity between users whose demand keeps moving. Serves 45.8% of demand against 19.0% for a fixed installation, within 0.6 points of exhaustive search at a third of the compute per decision.</p>
-      <p class="method"><b>Method</b>Derivative-free optimization: coarse 3D grid then pattern search &middot; constant-velocity motion prediction between reports &middot; greedy best-link-first admission &middot; lexicographic objective &middot; a DQN agent trained as the learned baseline</p>
-      <p class="tech">Python · NumPy · SciPy · PyTorch · ns-3</p>
-      <a href="https://github.com/kamranshafafi/TAPRA">Repository ↗</a>
+    <article class="code item" data-group="p" data-kind="opt ml">
+      <div><span class="name">TAPRA</span><span class="area">Decision systems</span></div>
+      <div>
+        <p>Decides every slot where to move a limited fleet and how to split capacity between users whose demand keeps moving. Serves 45.8% of demand against 19.0% for a fixed installation, within 0.6 points of exhaustive search at a third of the compute.</p>
+        <details><summary>Method and stack</summary><dl>
+          <dt>Method</dt><dd>Derivative-free optimization with a coarse 3D grid then pattern search; constant-velocity motion prediction; greedy best-link-first admission; a DQN agent as the learned baseline</dd>
+          <dt>Stack</dt><dd>Python, NumPy, SciPy, PyTorch, ns-3</dd></dl></details>
+      </div>
+      <a class="repo" href="https://github.com/kamranshafafi/TAPRA">View code</a>
     </article>
 
-    <article class="card item" data-group="p" data-kind="cv opt">
-      <div class="eyebrow">Computer vision</div>
-      <h3>VTOPA</h3>
-      <p>Reads an environment from satellite imagery — detecting vehicles and estimating building heights — then places assets under line-of-sight constraints and evaluates the result at packet level. End to end, from image to measured throughput.</p>
-      <p class="method"><b>Method</b>Custom-trained object detection on satellite imagery with confidence thresholding &middot; building heights from multi-view edge detection and a probabilistic Hough transform &middot; particle swarm optimization under line-of-sight constraints</p>
-      <p class="tech">YOLOv8 · OpenCV · Roboflow · PSO · ns-3</p>
-      <a href="https://github.com/kamranshafafi/VTOPA">Repository ↗</a>
+    <article class="code item" data-group="p" data-kind="cv opt">
+      <div><span class="name">VTOPA</span><span class="area">Computer vision</span></div>
+      <div>
+        <p>Reads an environment from satellite imagery, detecting vehicles and estimating building heights, then places assets under line-of-sight constraints and measures the result at packet level.</p>
+        <details><summary>Method and stack</summary><dl>
+          <dt>Method</dt><dd>Custom-trained object detection on satellite imagery; building heights from multi-view edge detection and a probabilistic Hough transform; particle swarm optimization under line-of-sight constraints</dd>
+          <dt>Stack</dt><dd>YOLOv8, OpenCV, Roboflow, PSO, ns-3</dd></dl></details>
+      </div>
+      <a class="repo" href="https://github.com/kamranshafafi/VTOPA">View code</a>
     </article>
 
-    <article class="card item" data-group="p" data-kind="ml">
-      <div class="eyebrow">Reinforcement learning</div>
-      <h3>RLpos-3</h3>
-      <p>A framework for training and validating reinforcement-learning agents against a network simulation, with a Gym interface, episode logging and evaluation. A deep Q-network learns obstacle-aware placement from interaction rather than from a model.</p>
-      <p class="method"><b>Method</b>Deep Q-network with configurable fully-connected layers &middot; epsilon-greedy exploration with polynomial decay &middot; uniform experience replay &middot; squared TD-error loss &middot; trained against a live simulator rather than a model of one</p>
-      <p class="tech">TensorFlow · Python · C++ · ns-3 · OpenAI Gym</p>
-      <a href="https://github.com/kamranshafafi/RLpos-3">Repository ↗</a>
+    <article class="code item" data-group="p" data-kind="ml">
+      <div><span class="name">RLpos-3</span><span class="area">Reinforcement learning</span></div>
+      <div>
+        <p>Trains and validates reinforcement-learning agents against a live network simulation through a Gym interface. A deep Q-network learns obstacle-aware placement from interaction rather than from a model.</p>
+        <details><summary>Method and stack</summary><dl>
+          <dt>Method</dt><dd>Deep Q-network; epsilon-greedy exploration with polynomial decay; uniform experience replay; squared TD-error loss</dd>
+          <dt>Stack</dt><dd>TensorFlow, Python, C++, ns-3, OpenAI Gym</dd></dl></details>
+      </div>
+      <a class="repo" href="https://github.com/kamranshafafi/RLpos-3">View code</a>
     </article>
 
-    <article class="card item" data-group="p" data-kind="opt">
-      <div class="eyebrow">Capacity planning</div>
-      <h3>EMTAD</h3>
-      <p>Answers two questions at once: how many assets are needed, and where each one goes in three dimensions. Uses coverage-geometry intersection and a minimum-cover search, then refines positions under urban line-of-sight probability.</p>
-      <p class="method"><b>Method</b>Coverage-geometry intersection and minimum-cover search to fix the number of assets &middot; particle swarm refinement of 3D positions &middot; probabilistic line-of-sight model for the urban setting</p>
-      <p class="tech">Python · particle search · ns-3</p>
-      <a href="https://github.com/kamranshafafi/EMTAD">Repository ↗</a>
+    <article class="code item" data-group="p" data-kind="ml">
+      <div><span class="name">MLP</span><span class="area">Supervised learning</span></div>
+      <div>
+        <p>A controlled comparison of Adam and SGD across 54 configurations. The faster optimizer was the worse one: SGD reached 90.70% test accuracy against Adam's 90.06%.</p>
+        <details><summary>Method and stack</summary><dl>
+          <dt>Method</dt><dd>Feedforward network with a stratified validation split; grid search over depth, width, learning rate and batch size; early stopping on validation loss; confusion-matrix evaluation</dd>
+          <dt>Stack</dt><dd>PyTorch, scikit-learn, NumPy</dd></dl></details>
+      </div>
+      <a class="repo" href="https://github.com/kamranshafafi/MLP">View code</a>
     </article>
 
-    <article class="card item" data-group="p" data-kind="opt">
-      <div class="eyebrow">Constrained optimization</div>
-      <h3>TOPA</h3>
-      <p>Joint demand- and obstacle-aware placement solved as a constrained optimization problem, with propagation modeled from building geometry and the result evaluated in simulation.</p>
-      <p class="method"><b>Method</b>Nonlinear constrained optimization &middot; obstacle clearance written as explicit constraints &middot; deterministic propagation from building geometry</p>
-      <p class="tech">GEKKO · Python · C++ · ns-3</p>
-      <a href="https://github.com/kamranshafafi/TOPA">Repository ↗</a>
+    <article class="code item" data-group="p" data-kind="opt">
+      <div><span class="name">EMTAD</span><span class="area">Capacity planning</span></div>
+      <div>
+        <p>Answers two questions at once: how many assets are needed, and where each one goes in three dimensions.</p>
+        <details><summary>Method and stack</summary><dl>
+          <dt>Method</dt><dd>Coverage-geometry intersection and minimum-cover search; particle swarm refinement of 3D positions; probabilistic line-of-sight model</dd>
+          <dt>Stack</dt><dd>Python, ns-3</dd></dl></details>
+      </div>
+      <a class="repo" href="https://github.com/kamranshafafi/EMTAD">View code</a>
     </article>
 
-    <article class="card item" data-group="p" data-kind="ml">
-      <div class="eyebrow">Supervised learning</div>
-      <h3>MLP</h3>
-      <p>A controlled comparison of Adam against SGD on character classification, across 54 hyperparameter configurations with early stopping and a full evaluation pipeline. Best test accuracy 96.42%.</p>
-      <p class="method"><b>Method</b>Feedforward network with ReLU and a stratified validation split &middot; grid search over 54 configurations of depth, width, learning rate and batch size &middot; early stopping on validation loss &middot; Adam against SGD with momentum &middot; confusion-matrix evaluation</p>
-      <p class="tech">PyTorch · scikit-learn · NumPy</p>
-      <a href="https://github.com/kamranshafafi/MLP">Repository ↗</a>
+    <article class="code item" data-group="p" data-kind="opt">
+      <div><span class="name">TOPA</span><span class="area">Constrained optimization</span></div>
+      <div>
+        <p>Demand- and obstacle-aware placement solved as a constrained optimization problem, with propagation modeled from building geometry and the result tested in simulation.</p>
+        <details><summary>Method and stack</summary><dl>
+          <dt>Method</dt><dd>Nonlinear constrained optimization; obstacle clearance as explicit constraints; deterministic propagation from building geometry</dd>
+          <dt>Stack</dt><dd>GEKKO, Python, C++, ns-3</dd></dl></details>
+      </div>
+      <a class="repo" href="https://github.com/kamranshafafi/TOPA">View code</a>
     </article>
-
   </div>
 </section>
 
 <section id="background">
-  <h2>Background</h2>
-  <div class="grid">
-    <article class="card">
-      <h3>Experience</h3>
-      <p>Technical Program Lead at a European research institute since 2021. Before that, sixteen years at a national telecommunications operator, ending as Head of Product and Data Strategy with a 173-person organization and a portfolio averaging €5M a year.</p>
-      <p class="tech">Delivery · data platforms · AI in production · governance</p>
-    </article>
-    <article class="card">
-      <h3>Qualifications</h3>
-      <p>
-        <span class="pill">PhD, Electrical &amp; Computer Engineering</span>
-        <span class="pill">PMP</span>
-        <span class="pill">ITIL v3</span>
-        <span class="pill">Scrum</span>
-        <span class="pill">CCNP</span>
-        <span class="pill">Power BI</span>
-      </p>
-      <p class="small">Working toward IAPP AIGP and CDMP (DAMA DMBOK), studying the EU AI Act, NIST AI RMF and ISO/IEC 42001.</p>
-    </article>
-    <article class="card">
-      <h3>Published work</h3>
-      <p>Peer-reviewed publications in IEEE and Springer journals on applied machine learning, optimization and autonomous systems. Reviewer for IEEE and Elsevier.</p>
-      <p class="tech"><a href="https://scholar.google.com/citations?user=ftJpHfwAAAAJ&amp;hl=en">Publications ↗</a></p>
-    </article>
+  <div class="wrap">
+    <h2>Background</h2>
+    <div class="background">
+      <ol class="timeline">
+        <li><span class="when">2021 to now</span><span class="what">Technical Program Lead</span><span class="where">European research institute, Porto</span></li>
+        <li><span class="when">2018 to 2021</span><span class="what">Head of Product and Data Strategy</span><span class="where">National telecom operator, 173-person organization</span></li>
+        <li><span class="when">2010 to 2018</span><span class="what">Technical Project Manager</span><span class="where">National telecom operator</span></li>
+        <li><span class="when">2007 to 2010</span><span class="what">Engineering Manager</span><span class="where">National telecom operator</span></li>
+        <li><span class="when">2005 to 2007</span><span class="what">Systems and Software Engineer</span><span class="where">National telecom operator</span></li>
+      </ol>
+      <div class="quals">
+        <h3>Qualifications</h3>
+        <ul>
+          <li>PhD, Electrical and Computer Engineering, University of Porto</li>
+          <li>PMP, ITIL v3, Scrum, CCNP, Power BI</li>
+          <li>In progress: IAPP AIGP and CDMP (DAMA DMBOK)</li>
+        </ul>
+        <h3>Published work</h3>
+        <p>Peer-reviewed papers in IEEE and Springer journals on applied machine learning, optimization and autonomous systems. Reviewer for IEEE and Elsevier. <a href="https://scholar.google.com/citations?user=ftJpHfwAAAAJ&amp;hl=en">See the publications</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="contact">
-  <h2>Get in touch</h2>
-  <p class="intro">A question about any of the work here, or something you are hiring for — send me a note.</p>
-  <div class="grid">
-    <article class="card">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="section-intro">A question about any of this work, or a role you are hiring for.</p>
+    <div class="contact">
       <form id="contactForm">
         <label for="cName">Your name</label>
         <input id="cName" name="name" type="text" required autocomplete="name">
@@ -339,37 +584,43 @@ button.primary:hover{background:#08665f;border-color:#08665f}
         <input id="cEmail" name="email" type="email" required autocomplete="email">
         <label for="cMsg">Message</label>
         <textarea id="cMsg" name="message" rows="5" required></textarea>
-        <button type="submit" class="primary">Send message</button>
-        <p class="small" id="formNote">Opens in your email client so you keep a copy of what you sent.</p>
+        <button type="submit" class="btn btn-dark">Send message</button>
+        <p id="formNote">Opens your email app, so you keep a copy of what you send.</p>
       </form>
-    </article>
-    <article class="card">
-      <h3>Direct</h3>
-      <p><a href="mailto:kamranshafafi@gmail.com">kamranshafafi@gmail.com</a></p>
-      <p><a href="https://www.linkedin.com/in/kamranshafafi">linkedin.com/in/kamranshafafi</a></p>
-      <p><a href="https://github.com/kamranshafafi">github.com/kamranshafafi</a></p>
-      <p class="tech">Porto, Portugal · usually replies within a day</p>
-    </article>
+      <div class="direct">
+        <h3>Direct</h3>
+        <p><a href="mailto:kamranshafafi@gmail.com">kamranshafafi@gmail.com</a></p>
+        <p><a href="https://www.linkedin.com/in/kamranshafafi">linkedin.com/in/kamranshafafi</a></p>
+        <p><a href="https://github.com/kamranshafafi">github.com/kamranshafafi</a></p>
+        <p class="muted">Based in Porto. I usually reply within a day.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<footer>Kamran Shafafi — Porto, Portugal</footer>
 </main>
 
-<script>
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
-  const g=b.dataset.group;
-  document.querySelectorAll('[data-filter][data-group="'+g+'"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  document.querySelectorAll('.item[data-group="'+g+'"]').forEach(p=>{
-    p.hidden = b.dataset.filter!=='all' && !p.dataset.kind.split(' ').includes(b.dataset.filter);
-  });
-}));
+<footer><div class="wrap">Kamran Shafafi, Porto, Portugal</div></footer>
 
-var pb=document.getElementById('pdfBtn');
-if(pb){pb.addEventListener('click',function(){
+<script>
+document.documentElement.classList.add('js');
+
+document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){
+  var g=b.dataset.group;
+  document.querySelectorAll('[data-filter][data-group="'+g+'"]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+  document.querySelectorAll('.item[data-group="'+g+'"]').forEach(function(p){
+    p.hidden = b.dataset.filter!=='all' && p.dataset.kind.split(' ').indexOf(b.dataset.filter)<0;
+  });
+});});
+
+/* PDF: show everything, open every detail, then print */
+function prepPrint(){
   document.querySelectorAll('[data-filter="all"]').forEach(function(b){b.click();});
-  window.print();
-});}
+  document.querySelectorAll('#delivery details').forEach(function(d){d.open=true;});
+}
+window.addEventListener('beforeprint',prepPrint);
+var pb=document.getElementById('pdfBtn');
+if(pb){pb.addEventListener('click',function(e){e.preventDefault();prepPrint();window.print();});}
 
 var f=document.getElementById('contactForm');
 if(f){f.addEventListener('submit',function(e){
@@ -379,7 +630,7 @@ if(f){f.addEventListener('submit',function(e){
   var m=document.getElementById('cMsg').value.trim();
   var body='From: '+n+' <'+em+'>'+String.fromCharCode(10,10)+m;
   window.location.href='mailto:kamranshafafi@gmail.com?subject='+encodeURIComponent('Website message from '+n)+'&body='+encodeURIComponent(body);
-  document.getElementById('formNote').textContent='Your email client should have opened. If nothing happened, write to kamranshafafi@gmail.com directly.';
+  document.getElementById('formNote').textContent='Your email app should have opened. If nothing happened, write to kamranshafafi@gmail.com directly.';
 });}
 </script>
 </body>
