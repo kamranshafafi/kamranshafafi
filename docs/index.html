@@ -275,6 +275,8 @@ textarea{resize:vertical}
 .btn-dark{background:var(--ink);color:#fff;margin-top:18px}
 .btn-dark:hover{background:var(--teal)}
 #formNote{font-size:14.5px;color:var(--muted);margin-top:12px}
+#copyToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+#copyToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .direct p{margin-bottom:8px}
 
 footer{background:var(--field);color:var(--on-field-muted);font-size:15px}
@@ -1028,7 +1030,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
         <label for="cMsg">Message</label>
         <textarea id="cMsg" name="message" rows="5" required></textarea>
         <button type="submit" class="btn btn-dark">Send message</button>
-        <p id="formNote">Opens your email app, so you keep a copy of what you send.</p>
+        <p id="formNote" aria-live="polite">Goes straight to my inbox. No email app needed.</p>
       </form>
       <div class="direct">
         <h3>Direct</h3>
@@ -1110,13 +1112,33 @@ var pb=document.getElementById('pdfBtn');
 var f=document.getElementById('contactForm');
 if(f){f.addEventListener('submit',function(e){
   e.preventDefault();
+  var note=document.getElementById('formNote'), btn=f.querySelector('button[type=submit]');
   var n=document.getElementById('cName').value.trim();
   var em=document.getElementById('cEmail').value.trim();
   var m=document.getElementById('cMsg').value.trim();
-  var body='From: '+n+' <'+em+'>'+String.fromCharCode(10,10)+m;
-  window.location.href='mailto:kamranshafafi@gmail.com?subject='+encodeURIComponent('Website message from '+n)+'&body='+encodeURIComponent(body);
-  document.getElementById('formNote').textContent='Your email app should have opened. If nothing happened, write to kamranshafafi@gmail.com directly.';
+  btn.disabled=true; btn.textContent='Sending...'; note.textContent='';
+  fetch('https://formsubmit.co/ajax/kamranshafafi@gmail.com',{method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:n,email:em,message:m,_subject:'Website message from '+n,_template:'table',_captcha:'false'})})
+  .then(function(r){return r.json();})
+  .then(function(d){
+    if(d.success==='true'||d.success===true){f.reset();note.textContent='Message sent. I usually reply within a day.';}
+    else{throw new Error('not sent');}
+  })
+  .catch(function(){note.innerHTML='The message did not go through. Please write to <a href="mailto:kamranshafafi@gmail.com">kamranshafafi@gmail.com</a>.';})
+  .finally(function(){btn.disabled=false;btn.textContent='Send message';});
 });}
+
+/* Email me: copy the address too, for visitors with no email app set up */
+document.querySelectorAll('a[href^="mailto:kamranshafafi"]').forEach(function(a){a.addEventListener('click',function(){
+  if(!navigator.clipboard)return;
+  navigator.clipboard.writeText('kamranshafafi@gmail.com').then(function(){
+    var t=document.getElementById('copyToast');
+    if(!t){t=document.createElement('div');t.id='copyToast';t.setAttribute('role','status');document.body.appendChild(t);}
+    t.textContent='Email address copied: kamranshafafi@gmail.com';
+    t.className='show'; clearTimeout(t._h); t._h=setTimeout(function(){t.className='';},4000);
+  }).catch(function(){});
+});});
 </script>
 </body>
 </html>
