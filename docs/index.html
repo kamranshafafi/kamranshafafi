@@ -145,12 +145,21 @@ section{padding:72px 0 8px}
 .dt td{padding:10px;border-bottom:1px solid #E7ECE9;vertical-align:top}
 .dt tr.hl td{background:#FFF6E3}
 .dt td small{display:block;color:var(--muted);font-size:12.5px}
+.lc{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.lc ul{list-style:none;margin:0;padding:0}
+.lc li{display:grid;grid-template-columns:12px minmax(0,11.5em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.lc li:last-child{border-bottom:0}
+.lc i{width:9px;height:9px;border-radius:50%;display:block}
+.lc i.r{background:#B4473B}.lc i.a{background:#D3A13A}.lc i.g{background:#2F7D5B}
+.lc span{color:var(--muted)}
+.lc button{font:inherit;font-size:.78rem;padding:3px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
+.lc button:hover,.lc button:focus-visible{border-color:var(--ink)}
 .alarms{border-color:#EDD2CD;background:#FDF7F6}
 .alarms h3{color:#8E3A30}
 .alarm{border-left:3px solid #D9A39A;background:#fff;padding:9px 10px;margin-bottom:8px;border-radius:0 6px 6px 0;font-size:13.5px;line-height:1.45}
 .alarm.warn{border-left-color:#D9B56A}
 .alarm b{color:var(--ink)}
-.alarm .who{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.alarm .who{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;margin-bottom:0}
 .alarm .acts{display:flex;gap:6px;margin-top:6px}
 .alarm .who:empty{display:none}
 .alarm button{font:500 12.5px/1 var(--sans);padding:6px 10px;border-radius:5px;border:1px solid #B9C4BF;background:#fff;color:var(--ink);cursor:pointer}
@@ -288,6 +297,9 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
   .principles{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
   .dash-row{grid-template-columns:1fr}
+  .lc li{grid-template-columns:12px minmax(0,1fr) auto}
+  .lc li span{grid-column:2/3;grid-row:2}
+  .lc li button{grid-column:3;grid-row:1}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow li::after{display:none}
   .work,.code{grid-template-columns:1fr;gap:10px}
@@ -317,6 +329,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
 
 /* ---------- print / PDF ---------- */
 @media print{
+  .lc button{display:none}
   @page{size:A4;margin:14mm}
   body{background:#fff;color:#000;font-size:10.5pt}
   .top,.links,.filters,form,#formNote,footer,.board,.section-intro{display:none!important}
@@ -391,7 +404,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
         <a class="btn btn-light" href="mailto:kamranshafafi@gmail.com">Email me</a>
         <a href="https://www.linkedin.com/in/kamranshafafi">LinkedIn</a>
         <a href="https://github.com/kamranshafafi">GitHub</a>
-        <a href="#" id="pdfBtn">Download as PDF</a>
+        <a href="Kamran-Shafafi-Portfolio.pdf" id="pdfBtn" target="_blank" rel="noopener">Download as PDF</a>
       </div>
     </div>
 
@@ -444,19 +457,19 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
       </div>
       <div class="principle">
         <h3>Configure before you customize.</h3>
-        <p>Every request is sorted as standard, configuration or custom. A custom item needs a named reason and an answer to one question: what does this replace? A senior stakeholder once wanted a large feature late in a build. I gave him three options with their cost in time and scope, and he chose. When one company wanted its own bill format, it got configuration, not custom code, and 33 companies kept one standard.</p>
+        <p>Every request is sorted as standard, configuration or custom. A custom item needs a named reason and an answer to one question: what does this replace? A senior stakeholder once wanted a large feature late in a build. I gave him three options with their cost in time and scope, and he chose. When one company wanted its own output format, it got configuration, not custom code, and 33 companies kept one standard.</p>
       </div>
       <div class="principle">
         <h3>Go-live is a decision, not a date.</h3>
-        <p>A go/no-go gate decides on evidence: the change window booked outside billing peaks, cut-off and data freeze agreed, tests passed, control totals matched, rollback rehearsed, users ready, vendor acceptance signed. If the evidence is missing, the date moves. The criteria do not.</p>
+        <p>A go/no-go gate decides on evidence: the change window booked outside business peaks, cut-off and data freeze agreed, tests passed, control totals matched, rollback rehearsed, users ready, vendor acceptance signed. If the evidence is missing, the date moves. The criteria do not.</p>
       </div>
       <div class="principle">
         <h3>A migration is finished when the money is proven.</h3>
-        <p>Not when the switch is flipped. Thirty-three times, control totals and shadow billing had to match before a company could cut over, with rollback ready and support until the first clean billing cycle.</p>
+        <p>Not when the switch is flipped. Thirty-three times, control totals and a parallel run had to match before a company could cut over, with rollback ready and support until the first clean business cycle.</p>
       </div>
       <div class="principle">
         <h3>Done means handed over.</h3>
-        <p>Go-live starts hypercare, with exit criteria agreed in advance: a clean billing cycle, no critical incidents for a set period, incident volume back to normal. Incidents, problems and changes run under ITIL, and every repeated fault gets a root cause and a permanent fix. Operations sign off on runbooks and known errors before the project team steps away.</p>
+        <p>Go-live starts hypercare, with exit criteria agreed in advance: a clean business cycle, no critical incidents for a set period, incident volume back to normal. Incidents, problems and changes run under ITIL, and every repeated fault gets a root cause and a permanent fix. Operations sign off on runbooks and known errors before the project team steps away.</p>
       </div>
       <div class="principle">
         <h3>AI drafts, rules order, people decide.</h3>
@@ -510,7 +523,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
         <div class="kpi ok"><b>81%</b><span>green milestones backed by evidence</span></div>
         <div class="kpi bad"><b id="kDecisions">3</b><span>decisions waiting more than 5 days</span></div>
         <div class="kpi bad"><b id="kEsc">2</b><span>open escalations</span></div>
-        <div class="kpi bad"><b id="kAlarms">5</b><span>alarms waiting for a person</span></div>
+        <div class="kpi bad"><b id="kAlarms">8</b><span>alarms waiting for a person</span></div>
       </div>
 
       <div class="dash-row">
@@ -519,19 +532,36 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
             <thead><tr><th>Program</th><th>Gate</th><th>Reported</th><th>Evidence</th><th>Next milestone</th></tr></thead>
             <tbody>
               <tr data-p="A"><td><b>Program A</b><small>Company migration, wave 2</small></td><td>Go-live readiness</td><td><span class="tag green">Green</span></td><td><span class="tag amber">2 of 5 proofs</span></td><td>Cut-over in 12 days</td></tr>
-              <tr data-p="B"><td><b>Program B</b><small>Payments integration</small></td><td>Build</td><td><span class="tag amber">Amber</span></td><td><span class="tag amber">Partial</span></td><td>Bank link test in 8 days</td></tr>
+              <tr data-p="B"><td><b>Program B</b><small>Partner integration</small></td><td>Build</td><td><span class="tag amber">Amber</span></td><td><span class="tag amber">Partial</span></td><td>Partner link test in 8 days</td></tr>
               <tr data-p="C"><td><b>Program C</b><small>Field trial program</small></td><td>Handoff</td><td><span class="tag green">Green</span></td><td><span class="tag red">No signed gap list</span></td><td>Baseline sign-off in 4 days</td></tr>
               <tr data-p="D"><td><b>Program D</b><small>Platform rollout</small></td><td>Hypercare</td><td><span class="tag green">Green</span></td><td><span class="tag green">Complete</span></td><td>Hypercare exit in 6 days</td></tr>
             </tbody>
           </table>
+          <div class="lc">
+            <h3>Lifecycle at a glance</h3>
+            <p class="dash-sub">One line per playbook module. Open a module for the detail. Sample data.</p>
+            <ul>
+              <li><i class="r"></i><b>Risks and escalation</b><span>2 high risks; 1 escalation with the program manager</span><button data-go="t-plan">Open</button></li>
+              <li><i class="a"></i><b>Budget</b><span>Forecast €4.3M against a €4.0M plan</span><button data-go="t-plan">Open</button></li>
+              <li><i class="a"></i><b>Fit-gap</b><span>8 requirements without a decision at Company 3</span><button data-go="t-fit">Open</button></li>
+              <li><i class="r"></i><b>Dependencies</b><span>Critical path blocked at the interface build</span><button data-go="t-fit">Open</button></li>
+              <li><i class="a"></i><b>Requirements to acceptance</b><span>1 of 4 accepted with evidence</span><button data-go="t-fit">Open</button></li>
+              <li><i class="r"></i><b>Go-live gate</b><span>Company 3 no-go; Companies 1 and 4 go</span><button data-go="t-gate">Open</button></li>
+              <li><i class="a"></i><b>Hypercare</b><span>Day 9 of 30; 2 high incidents open</span><button data-go="t-care">Open</button></li>
+              <li><i class="a"></i><b>Benefits</b><span>1 of 3 delivered, 2 on the way</span><button data-go="t-care">Open</button></li>
+            </ul>
+          </div>
         </div>
         <div class="panel alarms" id="alarmPanel">
           <h3>Alarms needing a person</h3>
           <div class="alarm" data-p="A" data-k="kEsc"><b>Green without evidence.</b> Program A reports go-live ready; the interface test is not found.<span class="who">Owner: PM A. Add the test before go/no-go.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
-          <div class="alarm" data-p="B" data-k="kEsc"><b>Dependency at risk.</b> Program B's bank test depends on a supplier delivery, now 6 days late.<span class="who">Owner: PM B. Escalate to the program manager.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
-          <div class="alarm warn" data-p="B" data-k="kOverdue"><b>Action without owner.</b> "Confirm the settlement report format" was agreed in Tuesday's minutes; no owner after 2 days.<span class="who">Suggested owner taken from the minutes.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm" data-p="B" data-k="kEsc"><b>Dependency at risk.</b> Program B's partner link test depends on a supplier delivery, now 6 days late.<span class="who">Owner: PM B. Escalate to the program manager.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm warn" data-p="B" data-k="kOverdue"><b>Action without owner.</b> "Confirm the reconciliation report format" was agreed in Tuesday's minutes; no owner after 2 days.<span class="who">Suggested owner taken from the minutes.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm warn" data-p="C" data-k="kDecisions"><b>Decision waiting.</b> Change request CR-14 has waited 7 days.<span class="who">Escalate to the director if not decided by Friday.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm warn" data-p="C"><b>Silence.</b> No update from Program C for 9 days.<span class="who">Ask PM C for status with evidence.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm warn" data-p="C" data-k="kDecisions"><b>Gap without a decision.</b> Program C has no signed gap list, and baseline sign-off is in 4 days.<span class="who">Owner: solution lead. Each gap gets standard, configuration or custom.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm" data-p="A" data-k="kEsc"><b>Forecast over plan.</b> Program A forecasts €4.3M against a €4.0M plan, caught at 52% spent.<span class="who">Owner: PM A. Change request approved before the extra work starts.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm warn" data-p="D"><b>Hypercare exit at risk.</b> Program D still has 2 high incidents open, and the exit review is in 6 days.<span class="who">Owner: service manager. Close the problem records or extend hypercare.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
         </div>
       </div>
 
@@ -568,7 +598,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
           <tbody>
             <tr><td><b>Interface build supplier 6 days late</b><small>Program A, Company 3</small></td><td>PM A</td><td><span class="tag red">High</span></td><td><span class="tag red">Likely</span></td><td>Worsening</td><td>On-site test the week before; wave decision on Friday</td></tr>
             <tr><td><b>Legacy data extraction slower than planned</b><small>Program A</small></td><td>Data lead</td><td><span class="tag amber">Medium</span></td><td><span class="tag red">Likely</span></td><td>Stable</td><td>Extra extraction window; control totals every day</td></tr>
-            <tr><td><b>Cut-over overlaps a billing-cycle freeze</b><small>Program A, wave 2</small></td><td>Operations lead</td><td><span class="tag red">High</span></td><td><span class="tag amber">Possible</span></td><td>Stable</td><td>Book the change window outside the freeze</td></tr>
+            <tr><td><b>Cut-over overlaps a business-cycle freeze</b><small>Program A, wave 2</small></td><td>Operations lead</td><td><span class="tag red">High</span></td><td><span class="tag amber">Possible</span></td><td>Stable</td><td>Book the change window outside the freeze</td></tr>
             <tr><td><b>Key engineer leaving in March</b><small>Program B</small></td><td>PM B</td><td><span class="tag amber">Medium</span></td><td><span class="tag amber">Possible</span></td><td>Improving</td><td>Knowledge transfer plan, second person shadowing</td></tr>
           </tbody>
         </table></div>
@@ -618,7 +648,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
               <li class="crit"><b>Interface build</b><span>Supplier 6 days late</span></li>
               <li class="crit"><b>Interface tests</b><span>4 of 11 passed</span></li>
               <li><b>Trial conversion</b><span>Control totals</span></li>
-              <li><b>Training</b><span>Billing team</span></li>
+              <li><b>Training</b><span>Key users</span></li>
               <li><b>Cut-over</b><span>Wave 2 date at risk</span></li>
             </ol>
             <p class="move"><b>Next blocker:</b> interface build. <b>Owner:</b> PM A. <b>Options:</b> on-site test the week before, or move Company 3 to wave 3.</p>
@@ -630,10 +660,10 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
           <table class="dt">
             <thead><tr><th>Requirement</th><th>Acceptance criterion</th><th>Test</th><th>Evidence</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td><b>REQ-12</b><small>Bills match the old system</small></td><td>Control totals equal for 3 billing cycles</td><td>Shadow billing</td><td>Reconciliation report, 2 of 3 cycles</td><td><span class="tag amber">Amber</span></td></tr>
-              <tr><td><b>REQ-18</b><small>A payment posts once</small></td><td>A retried payment never posts twice</td><td>Idempotency test</td><td>Test log</td><td><span class="tag green">Green</span></td></tr>
+              <tr><td><b>REQ-12</b><small>Outputs match the old system</small></td><td>Control totals equal for 3 business cycles</td><td>Parallel run</td><td>Reconciliation report, 2 of 3 cycles</td><td><span class="tag amber">Amber</span></td></tr>
+              <tr><td><b>REQ-18</b><small>A transaction posts once</small></td><td>A retried transaction never posts twice</td><td>Idempotency test</td><td>Test log</td><td><span class="tag green">Green</span></td></tr>
               <tr><td><b>REQ-21</b><small>Provisioning interface</small></td><td>All 11 interface tests pass</td><td>Integration test suite</td><td>4 of 11 passed</td><td><span class="tag red">Red</span></td></tr>
-              <tr><td><b>REQ-27</b><small>Company keeps its own bill format</small></td><td>Done by configuration, no custom code</td><td>Configuration review</td><td>Review booked</td><td><span class="tag amber">Amber</span></td></tr>
+              <tr><td><b>REQ-27</b><small>Company keeps its own output format</small></td><td>Done by configuration, no custom code</td><td>Configuration review</td><td>Review booked</td><td><span class="tag amber">Amber</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -646,14 +676,14 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
             <h3>Go/no-go gate: Company 3, wave 2</h3>
             <p class="dash-sub">Evidence for each criterion. Sample data.</p>
             <ul class="checks">
-              <li class="g"><b>Change window booked outside the billing-cycle freeze</b><span>Saturday 02:00 to 06:00</span></li>
+              <li class="g"><b>Change window booked outside the business-cycle freeze</b><span>Saturday 02:00 to 06:00</span></li>
               <li class="g"><b>Cut-off and data freeze agreed</b><span>Friday 20:00, signed by the company lead</span></li>
-              <li class="a"><b>Control totals and shadow billing matched</b><span>2 of 3 cycles</span></li>
+              <li class="a"><b>Control totals and parallel run matched</b><span>2 of 3 cycles</span></li>
               <li class="r"><b>Interface tests passed</b><span>4 of 11</span></li>
               <li class="g"><b>Rollback plan rehearsed</b><span>Service restored in 45 minutes in the rehearsal</span></li>
               <li class="a"><b>Change advisory board approval</b><span>Waiting for test results</span></li>
               <li class="g"><b>Support rota and hypercare staffed</b><span>24/7 for the first 2 weeks</span></li>
-              <li class="a"><b>Users trained and ready</b><span>68% trained; readiness survey shows a skills gap in the billing team</span></li>
+              <li class="a"><b>Users trained and ready</b><span>68% trained; readiness survey shows a skills gap in one user team</span></li>
               <li class="r"><b>Vendor acceptance signed</b><span>Not signed</span></li>
               <li class="g"><b>Customers and partners informed</b><span>Notices sent</span></li>
             </ul>
@@ -685,7 +715,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
             <table class="dt">
               <thead><tr><th>Problem</th><th>Root cause</th><th>Permanent fix</th><th>Status</th></tr></thead>
               <tbody>
-                <tr><td><b>PRB-04</b><small>Duplicate invoices for 37 customers</small></td><td>A matching rule missed an old customer ID format</td><td>Rule updated, affected bills reissued, monitoring added</td><td><span class="tag green">Closed</span></td></tr>
+                <tr><td><b>PRB-04</b><small>Duplicate records for 37 customers</small></td><td>A matching rule missed an old customer ID format</td><td>Rule updated, affected records corrected, monitoring added</td><td><span class="tag green">Closed</span></td></tr>
                 <tr><td><b>PRB-07</b><small>Service requests stuck overnight</small></td><td>Retry limit too low on the provisioning interface</td><td>Limit raised; daily check of platform against network status</td><td><span class="tag amber">In progress</span></td></tr>
               </tbody>
             </table>
@@ -693,7 +723,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
           <div class="panel">
             <h3>Exit criteria and handover</h3>
             <ul class="checks">
-              <li class="g"><b>First clean billing cycle</b><span>Done</span></li>
+              <li class="g"><b>First clean business cycle</b><span>Done</span></li>
               <li class="a"><b>No P1 incident for 14 days</b><span>Day 9 of 14</span></li>
               <li class="a"><b>Incident volume back to normal</b><span>11 per week against 8 normally</span></li>
               <li class="g"><b>Runbooks and known errors handed over</b><span>Accepted by the service desk</span></li>
@@ -708,7 +738,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
             <thead><tr><th>Benefit</th><th>Promised</th><th>Measured</th><th>Status</th></tr></thead>
             <tbody>
               <tr><td><b>Time to activate a service</b></td><td>From 5 days to 1</td><td>1.5 days</td><td><span class="tag amber">On the way</span></td></tr>
-              <tr><td><b>Billing disputes</b></td><td>Half as many</td><td>40% fewer</td><td><span class="tag amber">On the way</span></td></tr>
+              <tr><td><b>Customer disputes</b></td><td>Half as many</td><td>40% fewer</td><td><span class="tag amber">On the way</span></td></tr>
               <tr><td><b>Manual reconciliation hours</b></td><td>Most removed</td><td>Exceptions only</td><td><span class="tag green">Delivered</span></td></tr>
             </tbody>
           </table>
@@ -1046,6 +1076,12 @@ document.querySelectorAll('.alarm').forEach(function(a){
 });
 
 
+/* lifecycle rows open their tab */
+document.querySelectorAll('.lc [data-go]').forEach(function(b){b.addEventListener('click',function(){
+  var t=document.getElementById(b.dataset.go); t.click(); t.focus();
+  document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});
+});});
+
 /* dashboard tabs */
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
@@ -1069,7 +1105,7 @@ function prepPrint(){
 }
 window.addEventListener('beforeprint',prepPrint);
 var pb=document.getElementById('pdfBtn');
-if(pb){pb.addEventListener('click',function(e){e.preventDefault();prepPrint();window.print();});}
+/* the PDF button opens the ready-made desktop-layout PDF; Ctrl+P still uses the print styles */
 
 var f=document.getElementById('contactForm');
 if(f){f.addEventListener('submit',function(e){
