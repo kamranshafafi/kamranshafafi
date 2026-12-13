@@ -164,6 +164,54 @@ section{padding:72px 0 8px}
 .move{margin-top:10px;font-size:13.5px;padding:9px 12px;border:1px dashed #C9A45A;background:#FCF7EC;border-radius:6px}
 .dash-foot{margin:16px 0 0;font-size:14.5px;padding:10px 14px;border:1px dashed #C9A45A;background:#FCF7EC;border-radius:8px}
 
+
+/* dashboard tabs and new panels */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 -1px;position:relative;z-index:1}
+.tabs button{font:500 14.5px/1.2 var(--sans);padding:10px 14px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:#E8EDEA;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--surface);font-weight:600;color:var(--teal)}
+.tabs + .dash{border-top-left-radius:0}
+.ladder{list-style:none;margin:0;padding:0;counter-reset:l}
+.ladder li{position:relative;padding:8px 10px 8px 14px;margin-bottom:6px;border-left:4px solid #9AA8A3;background:#F7F9F8;border-radius:0 6px 6px 0;font-size:14px}
+.ladder li:nth-child(2){border-left-color:#C9A45A}
+.ladder li:nth-child(3){border-left-color:#C77F52}
+.ladder li:nth-child(4){border-left-color:#A9473C}
+.ladder b{display:block}
+.ladder span{color:var(--muted)}
+.budget{margin:6px 0 4px}
+.bline{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.bbar{height:12px;background:#EEF1EF;border-radius:6px;overflow:hidden}
+.bbar i{display:block;height:100%;background:#7E9A92}
+.bbar i.spent{background:#4F7F9E}
+.bbar i.fc{background:#C9A45A}
+.bline b{text-align:right}
+.fg{margin-bottom:10px}
+.fg-name{font-weight:600;font-size:14px;margin-bottom:4px}
+.fg-name span{font-weight:400;color:var(--muted)}
+.fg-bar{display:flex;height:22px;border-radius:5px;overflow:hidden;font-size:12px;font-weight:600;color:#fff}
+.fg-bar i{display:flex;align-items:center;justify-content:center;font-style:normal;min-width:0}
+.s{background:#2F7A55}.c{background:#6FA88C}.f{background:#C9A45A}.x{background:#A9473C}.u{background:#9AA5AD}
+.fg-key{font-size:13px;color:var(--muted);margin:6px 0 0}
+.fg-key .k{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.fg-key .k:first-child{margin-left:0}
+.chain{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chain li{padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:#fff}
+.chain li b{margin-right:8px}
+.chain li span{color:var(--muted)}
+.chain li.ok{background:#EEF6F1;border-color:#B9D9C7}
+.chain li.crit{background:#FBEDEA;border-color:#E2A79E}
+.chain li.crit b{color:#8E3A30}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{position:relative;padding:8px 10px 8px 34px;border-bottom:1px solid #E7ECE9;font-size:14px}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";position:absolute;left:10px;top:12px;width:12px;height:12px;border-radius:50%}
+.checks li.g::before{background:var(--green)}
+.checks li.a::before{background:#D9A93B}
+.checks li.r::before{background:#A9473C}
+.checks b{display:block;font-weight:600}
+.checks span{color:var(--muted)}
+.decision{background:#FBF3F1;border-color:#EDD2CD}
+.verdict-big{font-family:var(--cond);font-size:44px;font-weight:600;color:#A9473C;margin:0 0 8px;line-height:1}
+
 /* filters */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .filters button{font:500 14.5px/1 var(--sans);padding:9px 14px;border-radius:999px;border:1px solid #B9C4BF;background:transparent;color:var(--ink);cursor:pointer}
@@ -250,6 +298,8 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
   .top nav a{margin:0 16px 0 0}
   .proof .wrap{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bline{grid-template-columns:110px minmax(0,1fr) 52px}
+  .tabs button{font-size:13.5px;padding:8px 10px}
   .dash{padding:14px}
   .flow{grid-template-columns:1fr}
   .fig+.fig{border-left:0;padding-left:0;border-top:1px solid rgba(230,238,240,.16)}
@@ -286,6 +336,9 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
   .principles{display:block;border-top:1pt solid #000}
   .flow{display:block}
   .dash-row,.kpis{display:block}
+  .tabs{display:none}
+  .tabpanel[hidden]{display:block!important}
+  .tabpanel{margin-bottom:10pt}
   .kpi,.panel{margin-bottom:6pt;break-inside:avoid}
   .alarm .acts{display:none}
   .flow li{margin-bottom:5pt;break-inside:avoid;padding:6pt 8pt}
@@ -379,6 +432,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
 <section id="principles">
   <div class="wrap">
     <h2>How I work</h2>
+    <p class="section-intro">These rules come from the governance and operations playbooks I wrote at a national telecom operator between 2018 and 2021. My 173-person organization, all 33 companies in the platform migration, our vendors and the 24/7 operations teams worked by them.</p>
     <div class="principles">
       <div class="principle">
         <h3>Green only with evidence.</h3>
@@ -386,11 +440,23 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
       </div>
       <div class="principle">
         <h3>An interface is a deliverable.</h3>
-        <p>Two workstreams were on schedule for months and failed together at integration, because the handoff between them belonged to nobody. Every boundary now gets one owner, an agreed specification and a test that has to pass on both sides.</p>
+        <p>Two workstreams were on schedule for months and failed together at integration, because the handoff between them belonged to nobody. Every boundary now gets one owner, an agreed specification and a test that has to pass on both sides. Every dependency between partners gets the same treatment: an owner, a date and a place on the critical path.</p>
+      </div>
+      <div class="principle">
+        <h3>Configure before you customize.</h3>
+        <p>Every request is sorted as standard, configuration or custom. A custom item needs a named reason and an answer to one question: what does this replace? A senior stakeholder once wanted a large feature late in a build. I gave him three options with their cost in time and scope, and he chose. When one company wanted its own bill format, it got configuration, not custom code, and 33 companies kept one standard.</p>
+      </div>
+      <div class="principle">
+        <h3>Go-live is a decision, not a date.</h3>
+        <p>A go/no-go gate decides on evidence: the change window booked outside billing peaks, cut-off and data freeze agreed, tests passed, control totals matched, rollback rehearsed, users ready, vendor acceptance signed. If the evidence is missing, the date moves. The criteria do not.</p>
       </div>
       <div class="principle">
         <h3>A migration is finished when the money is proven.</h3>
         <p>Not when the switch is flipped. Thirty-three times, control totals and shadow billing had to match before a company could cut over, with rollback ready and support until the first clean billing cycle.</p>
+      </div>
+      <div class="principle">
+        <h3>Done means handed over.</h3>
+        <p>Go-live starts hypercare, with exit criteria agreed in advance: a clean billing cycle, no critical incidents for a set period, incident volume back to normal. Incidents, problems and changes run under ITIL, and every repeated fault gets a root cause and a permanent fix. Operations sign off on runbooks and known errors before the project team steps away.</p>
       </div>
       <div class="principle">
         <h3>AI drafts, rules order, people decide.</h3>
@@ -421,13 +487,21 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
 <section id="dashboard">
   <div class="wrap">
     <h2>Governance dashboard</h2>
-    <p class="section-intro">The next phase I designed on top of the pipeline: rules first, then alarms and escalation, then AI drafts that a person confirms. Try the alarms below.</p>
+    <p class="section-intro">The next phase I designed on top of the pipeline, laid out the way my playbooks run a program: governance, plan and risks, fit-gap and dependencies, the go-live gate, then hypercare and benefits. Rules first, then alarms and escalation, then AI drafts a person confirms. Switch views with the tabs, and try the alarms.</p>
     <div class="status-strip">
       <span class="live">Running today: the weekly evidence report and pipeline above</span>
       <span class="proto">Prototype with sample data: this dashboard, its alarms and AI drafts</span>
     </div>
 
+    <div class="tabs" role="tablist" aria-label="Dashboard views">
+      <button role="tab" aria-selected="true" aria-controls="tab-gov" id="t-gov">Governance</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-plan" id="t-plan" tabindex="-1">Plan, risks and budget</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-fit" id="t-fit" tabindex="-1">Fit-gap, dependencies and requirements</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-gate" id="t-gate" tabindex="-1">Go-live gate</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-care" id="t-care" tabindex="-1">Hypercare and benefits</button>
+    </div>
     <div class="dash" aria-label="Governance dashboard prototype with sample data">
+      <div class="tabpanel" role="tabpanel" id="tab-gov" aria-labelledby="t-gov">
       <h3>Governance view</h3>
       <p class="dash-sub">Simple rules, no AI. Sample data.</p>
       <div class="kpis">
@@ -481,6 +555,163 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
           <div class="draft"><b>Task plan draft, Company 3.</b> 14 tasks from 2 gaps and 7 untested interfaces. <span>PM A, waiting 2 days</span></div>
           <div class="draft"><b>Similar past risk.</b> Interface failures delayed two earlier migrations; an on-site test the week before worked. <span>From the knowledge base</span></div>
           <div class="draft"><b>Quality of drafts, last 4 weeks.</b> Drafts changed by people: 12%. Alarms dismissed: 9%. <span>Scale only if trusted</span></div>
+        </div>
+      </div>
+      </div>
+
+      <!-- ===== Plan, risks and budget ===== -->
+      <div class="tabpanel" role="tabpanel" id="tab-plan" aria-labelledby="t-plan" hidden>
+        <h3>Risks</h3>
+        <p class="dash-sub">Every risk has one owner, a trend and a next step. Sample data.</p>
+        <div class="scroll"><table class="dt">
+          <thead><tr><th>Risk</th><th>Owner</th><th>Impact</th><th>Likelihood</th><th>Trend</th><th>Next step</th></tr></thead>
+          <tbody>
+            <tr><td><b>Interface build supplier 6 days late</b><small>Program A, Company 3</small></td><td>PM A</td><td><span class="tag red">High</span></td><td><span class="tag red">Likely</span></td><td>Worsening</td><td>On-site test the week before; wave decision on Friday</td></tr>
+            <tr><td><b>Legacy data extraction slower than planned</b><small>Program A</small></td><td>Data lead</td><td><span class="tag amber">Medium</span></td><td><span class="tag red">Likely</span></td><td>Stable</td><td>Extra extraction window; control totals every day</td></tr>
+            <tr><td><b>Cut-over overlaps a billing-cycle freeze</b><small>Program A, wave 2</small></td><td>Operations lead</td><td><span class="tag red">High</span></td><td><span class="tag amber">Possible</span></td><td>Stable</td><td>Book the change window outside the freeze</td></tr>
+            <tr><td><b>Key engineer leaving in March</b><small>Program B</small></td><td>PM B</td><td><span class="tag amber">Medium</span></td><td><span class="tag amber">Possible</span></td><td>Improving</td><td>Knowledge transfer plan, second person shadowing</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="dash-row" style="margin-top:18px">
+          <div class="panel">
+            <h3>Escalation ladder</h3>
+            <p class="dash-sub">Each level receives the evidence and a decision to make, not a complaint.</p>
+            <ol class="ladder">
+              <li><b>Level 1: owner</b><span>Fixes it within 2 working days.</span></li>
+              <li><b>Level 2: project manager</b><span>Not fixed in 2 days, or needs another team.</span></li>
+              <li><b>Level 3: program manager</b><span>Threatens a milestone, or open for more than 5 days.</span></li>
+              <li><b>Level 4: steering committee</b><span>Threatens a gate, the budget or another company.</span></li>
+            </ol>
+          </div>
+          <div class="panel">
+            <h3>Budget: forecast at completion</h3>
+            <p class="dash-sub">Tracked against the plan, not against spend. Sample data.</p>
+            <div class="budget">
+              <div class="bline"><span>Plan</span><div class="bbar"><i style="width:80%"></i></div><b>€4.0M</b></div>
+              <div class="bline"><span>Spent to date</span><div class="bbar"><i class="spent" style="width:42%"></i></div><b>€2.1M</b></div>
+              <div class="bline"><span>Forecast at completion</span><div class="bbar"><i class="fc" style="width:86%"></i></div><b>€4.3M</b></div>
+            </div>
+            <p class="move"><b>7.5% over plan, caught at 52% spent.</b> Drivers: extra effort extracting legacy data, extra backup capacity. Next: re-plan, move underspend from wave 3 contingency, get the change approved before the work starts.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Fit-gap, dependencies and requirements ===== -->
+      <div class="tabpanel" role="tabpanel" id="tab-fit" aria-labelledby="t-fit" hidden>
+        <div class="dash-row">
+          <div class="panel">
+            <h3>Fit-gap by company</h3>
+            <p class="dash-sub">Configure before you customize. Sample data.</p>
+            <div class="fg"><div class="fg-name">Company 1 <span>48 requirements</span></div><div class="fg-bar"><i class="s" style="flex:22">22</i><i class="c" style="flex:15">15</i><i class="f" style="flex:4">4</i><i class="x" style="flex:3">3</i><i class="u" style="flex:4">4</i></div></div>
+            <div class="fg"><div class="fg-name">Company 2 <span>31 requirements</span></div><div class="fg-bar"><i class="s" style="flex:16">16</i><i class="c" style="flex:9">9</i><i class="f" style="flex:2">2</i><i class="x" style="flex:1">1</i><i class="u" style="flex:3">3</i></div></div>
+            <div class="fg"><div class="fg-name">Company 3 <span>26 requirements</span></div><div class="fg-bar"><i class="s" style="flex:9">9</i><i class="c" style="flex:6">6</i><i class="f" style="flex:2">2</i><i class="x" style="flex:1">1</i><i class="u" style="flex:8">8</i></div></div>
+            <p class="fg-key"><span class="k s"></span>Standard <span class="k c"></span>Configuration <span class="k f"></span>New feature <span class="k x"></span>Custom <span class="k u"></span>Undecided</p>
+            <p class="move">Company 3 has 8 undecided requirements. The handoff gate stays red until each one has a decision, and every custom item names what it replaces.</p>
+          </div>
+          <div class="panel">
+            <h3>Critical path: Company 3</h3>
+            <p class="dash-sub">The order comes from sequencing rules, not from AI.</p>
+            <ol class="chain">
+              <li class="ok"><b>Discovery</b><span>9 custom changes, 11 interfaces</span></li>
+              <li class="ok"><b>Fit-gap</b><span>2 gaps open</span></li>
+              <li class="crit"><b>Interface build</b><span>Supplier 6 days late</span></li>
+              <li class="crit"><b>Interface tests</b><span>4 of 11 passed</span></li>
+              <li><b>Trial conversion</b><span>Control totals</span></li>
+              <li><b>Training</b><span>Billing team</span></li>
+              <li><b>Cut-over</b><span>Wave 2 date at risk</span></li>
+            </ol>
+            <p class="move"><b>Next blocker:</b> interface build. <b>Owner:</b> PM A. <b>Options:</b> on-site test the week before, or move Company 3 to wave 3.</p>
+          </div>
+        </div>
+        <div class="panel scroll" style="margin-top:18px">
+          <h3>Requirements to acceptance</h3>
+          <p class="dash-sub">Each requirement traced to its acceptance criterion, its test and the evidence. Sample data.</p>
+          <table class="dt">
+            <thead><tr><th>Requirement</th><th>Acceptance criterion</th><th>Test</th><th>Evidence</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>REQ-12</b><small>Bills match the old system</small></td><td>Control totals equal for 3 billing cycles</td><td>Shadow billing</td><td>Reconciliation report, 2 of 3 cycles</td><td><span class="tag amber">Amber</span></td></tr>
+              <tr><td><b>REQ-18</b><small>A payment posts once</small></td><td>A retried payment never posts twice</td><td>Idempotency test</td><td>Test log</td><td><span class="tag green">Green</span></td></tr>
+              <tr><td><b>REQ-21</b><small>Provisioning interface</small></td><td>All 11 interface tests pass</td><td>Integration test suite</td><td>4 of 11 passed</td><td><span class="tag red">Red</span></td></tr>
+              <tr><td><b>REQ-27</b><small>Company keeps its own bill format</small></td><td>Done by configuration, no custom code</td><td>Configuration review</td><td>Review booked</td><td><span class="tag amber">Amber</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== Go-live gate ===== -->
+      <div class="tabpanel" role="tabpanel" id="tab-gate" aria-labelledby="t-gate" hidden>
+        <div class="dash-row">
+          <div class="panel">
+            <h3>Go/no-go gate: Company 3, wave 2</h3>
+            <p class="dash-sub">Evidence for each criterion. Sample data.</p>
+            <ul class="checks">
+              <li class="g"><b>Change window booked outside the billing-cycle freeze</b><span>Saturday 02:00 to 06:00</span></li>
+              <li class="g"><b>Cut-off and data freeze agreed</b><span>Friday 20:00, signed by the company lead</span></li>
+              <li class="a"><b>Control totals and shadow billing matched</b><span>2 of 3 cycles</span></li>
+              <li class="r"><b>Interface tests passed</b><span>4 of 11</span></li>
+              <li class="g"><b>Rollback plan rehearsed</b><span>Service restored in 45 minutes in the rehearsal</span></li>
+              <li class="a"><b>Change advisory board approval</b><span>Waiting for test results</span></li>
+              <li class="g"><b>Support rota and hypercare staffed</b><span>24/7 for the first 2 weeks</span></li>
+              <li class="a"><b>Users trained and ready</b><span>68% trained; readiness survey shows a skills gap in the billing team</span></li>
+              <li class="r"><b>Vendor acceptance signed</b><span>Not signed</span></li>
+              <li class="g"><b>Customers and partners informed</b><span>Notices sent</span></li>
+            </ul>
+          </div>
+          <div class="panel decision">
+            <h3>Decision</h3>
+            <p class="verdict-big">No-go</p>
+            <p>Three criteria are not met: interface tests, vendor acceptance and the third control-total cycle. Two more are still pending: board approval and user readiness.</p>
+            <p><b>Recommendation:</b> Companies 1 and 4 go in wave 2. Company 3 moves to wave 3, after the interface tests pass.</p>
+            <p class="muted">The gate decides on evidence. The date moves; the criteria do not.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Hypercare and benefits ===== -->
+      <div class="tabpanel" role="tabpanel" id="tab-care" aria-labelledby="t-care" hidden>
+        <div class="kpis">
+          <div class="kpi ok"><b>Day 9</b><span>of 30 days of hypercare, Company 1</span></div>
+          <div class="kpi ok"><b>0</b><span>critical (P1) incidents</span></div>
+          <div class="kpi bad"><b>2</b><span>high (P2) incidents open</span></div>
+          <div class="kpi"><b>11</b><span>low (P3) incidents, falling</span></div>
+          <div class="kpi bad"><b>2</b><span>problem records open</span></div>
+          <div class="kpi ok"><b>94%</b><span>incidents fixed within SLA</span></div>
+        </div>
+        <div class="dash-row">
+          <div class="panel scroll">
+            <h3>Problem management</h3>
+            <p class="dash-sub">A repeated fault gets a root cause and a permanent fix, not another workaround. Sample data.</p>
+            <table class="dt">
+              <thead><tr><th>Problem</th><th>Root cause</th><th>Permanent fix</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><b>PRB-04</b><small>Duplicate invoices for 37 customers</small></td><td>A matching rule missed an old customer ID format</td><td>Rule updated, affected bills reissued, monitoring added</td><td><span class="tag green">Closed</span></td></tr>
+                <tr><td><b>PRB-07</b><small>Service requests stuck overnight</small></td><td>Retry limit too low on the provisioning interface</td><td>Limit raised; daily check of platform against network status</td><td><span class="tag amber">In progress</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <h3>Exit criteria and handover</h3>
+            <ul class="checks">
+              <li class="g"><b>First clean billing cycle</b><span>Done</span></li>
+              <li class="a"><b>No P1 incident for 14 days</b><span>Day 9 of 14</span></li>
+              <li class="a"><b>Incident volume back to normal</b><span>11 per week against 8 normally</span></li>
+              <li class="g"><b>Runbooks and known errors handed over</b><span>Accepted by the service desk</span></li>
+              <li class="r"><b>Operations sign-off</b><span>Planned after the exit review</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel scroll" style="margin-top:18px">
+          <h3>Benefits after handover</h3>
+          <p class="dash-sub">Did the program deliver what the business case promised? Measured after go-live, not assumed. Sample data.</p>
+          <table class="dt">
+            <thead><tr><th>Benefit</th><th>Promised</th><th>Measured</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>Time to activate a service</b></td><td>From 5 days to 1</td><td>1.5 days</td><td><span class="tag amber">On the way</span></td></tr>
+              <tr><td><b>Billing disputes</b></td><td>Half as many</td><td>40% fewer</td><td><span class="tag amber">On the way</span></td></tr>
+              <tr><td><b>Manual reconciliation hours</b></td><td>Most removed</td><td>Exceptions only</td><td><span class="tag green">Delivered</span></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
       <p class="dash-foot"><b>AI drafts, rules order, people decide.</b> Every draft and alarm needs a person to confirm it.</p>
@@ -813,6 +1044,23 @@ document.querySelectorAll('.alarm').forEach(function(a){
     if(!confirmed&&a.dataset.k){var c=document.getElementById(a.dataset.k); if(c)c.textContent=Math.max(0,parseInt(c.textContent,10)-1);}
   });});
 });
+
+
+/* dashboard tabs */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
+  function show(t){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t);});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(n){e.preventDefault();var k=tabs[(i+n+tabs.length)%tabs.length];show(k);k.focus();}
+    });
+  });
+})();
 
 /* PDF: show everything, open every detail, then print */
 function prepPrint(){
