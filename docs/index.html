@@ -1027,7 +1027,6 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
 <section id="contact">
   <div class="wrap">
     <h2>Get in touch</h2>
-    <p class="section-intro">A question about any of this work, or a role you are hiring for.</p>
     <div class="contact">
       <form id="contactForm">
         <label for="cName">Your name</label>
@@ -1044,7 +1043,6 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
         <p><a href="mailto:kamranshafafi@gmail.com">kamranshafafi@gmail.com</a></p>
         <p><a href="https://www.linkedin.com/in/kamranshafafi">linkedin.com/in/kamranshafafi</a></p>
         <p><a href="https://github.com/kamranshafafi">github.com/kamranshafafi</a></p>
-        <p class="muted">Based in Porto. I usually reply within a day.</p>
       </div>
     </div>
   </div>
@@ -1129,7 +1127,7 @@ if(f){f.addEventListener('submit',function(e){
     body:JSON.stringify({name:n,email:em,message:m,_subject:'Website message from '+n,_template:'table',_captcha:'false'})})
   .then(function(r){return r.json();})
   .then(function(d){
-    if(d.success==='true'||d.success===true){f.reset();note.textContent='Message sent. I usually reply within a day.';}
+    if(d.success==='true'||d.success===true){f.reset();note.textContent='Message sent. Thank you.';}
     else{throw new Error('not sent');}
   })
   .catch(function(){note.innerHTML='The message did not go through. Please write to <a href="mailto:kamranshafafi@gmail.com">kamranshafafi@gmail.com</a>.';})
