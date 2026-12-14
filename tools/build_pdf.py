@@ -37,6 +37,7 @@ async def main():
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         pg = await b.new_page(viewport={"width": 960, "height": 1300}, reduced_motion="reduce")
         await pg.route("**/fonts.googleapis.com/**", lambda r: r.abort())
+        await pg.route("**/gc.zgo.at/**", lambda r: r.abort())
         await pg.goto((ROOT / "index.html").as_uri())
         await pg.emulate_media(media="screen", reduced_motion="reduce")
         await pg.evaluate("document.fonts.ready")

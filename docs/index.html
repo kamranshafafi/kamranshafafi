@@ -410,10 +410,10 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
       <p>I run programs that have to work outside the lab, across many organizations, and I build the AI parts myself. That is how I know which status reports to believe.</p>
       <p class="domains">Applied in telecom, payments, retail, infrastructure, emergency response and smart environments.</p>
       <div class="links">
-        <a class="btn btn-light" href="mailto:kamranshafafi@gmail.com">Email me</a>
-        <a href="https://www.linkedin.com/in/kamranshafafi">LinkedIn</a>
-        <a href="https://github.com/kamranshafafi">GitHub</a>
-        <a href="Kamran-Shafafi-Portfolio.pdf" id="pdfBtn" target="_blank" rel="noopener">Download as PDF</a>
+        <a class="btn btn-light" href="mailto:kamranshafafi@gmail.com" data-goatcounter-click="email-me" data-goatcounter-title="Email me button">Email me</a>
+        <a href="https://www.linkedin.com/in/kamranshafafi" data-goatcounter-click="out-linkedin">LinkedIn</a>
+        <a href="https://github.com/kamranshafafi" data-goatcounter-click="out-github">GitHub</a>
+        <a href="Kamran-Shafafi-Portfolio.pdf" id="pdfBtn" data-goatcounter-click="pdf-download" data-goatcounter-title="PDF download" target="_blank" rel="noopener">Download as PDF</a>
       </div>
     </div>
 
@@ -1041,8 +1041,8 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
       <div class="direct">
         <h3>Direct</h3>
         <p><a href="mailto:kamranshafafi@gmail.com">kamranshafafi@gmail.com</a></p>
-        <p><a href="https://www.linkedin.com/in/kamranshafafi">linkedin.com/in/kamranshafafi</a></p>
-        <p><a href="https://github.com/kamranshafafi">github.com/kamranshafafi</a></p>
+        <p><a href="https://www.linkedin.com/in/kamranshafafi" data-goatcounter-click="out-linkedin">linkedin.com/in/kamranshafafi</a></p>
+        <p><a href="https://github.com/kamranshafafi" data-goatcounter-click="out-github">github.com/kamranshafafi</a></p>
       </div>
     </div>
   </div>
@@ -1127,7 +1127,8 @@ if(f){f.addEventListener('submit',function(e){
     body:JSON.stringify({name:n,email:em,message:m,_subject:'Website message from '+n,_template:'table',_captcha:'false'})})
   .then(function(r){return r.json();})
   .then(function(d){
-    if(d.success==='true'||d.success===true){f.reset();note.textContent='Message sent. Thank you.';}
+    if(d.success==='true'||d.success===true){f.reset();note.textContent='Message sent. Thank you.';
+      if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'form-sent',title:'Contact form message sent',event:true});}}
     else{throw new Error('not sent');}
   })
   .catch(function(){note.innerHTML='The message did not go through. Please write to <a href="mailto:kamranshafafi@gmail.com">kamranshafafi@gmail.com</a>.';})
@@ -1145,5 +1146,6 @@ document.querySelectorAll('a[href^="mailto:kamranshafafi"]').forEach(function(a)
   }).catch(function(){});
 });});
 </script>
+<script data-goatcounter="https://kamranshafafi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
