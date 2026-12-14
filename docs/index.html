@@ -152,6 +152,10 @@ section{padding:72px 0 8px}
 .dt td{padding:10px;border-bottom:1px solid #E7ECE9;vertical-align:top}
 .dt tr.hl td{background:#FFF6E3}
 .dt td small{display:block;color:var(--muted);font-size:12.5px}
+.raci td{text-align:center}.raci td:first-child,.raci th:first-child{text-align:left}.raci th{text-align:center}
+.clog td:nth-child(4),.clog td:first-child{white-space:nowrap}
+.ra{display:inline-block;min-width:1.7em;padding:2px 6px;border-radius:5px;font-weight:600;font-size:.82rem}
+.ra-A{background:#1B2A33;color:#fff}.ra-R{background:#DCEBE3;color:#1F5E43}.ra-C{background:#F4ECD8;color:#7A5A12}.ra-I{background:#EEF0F2;color:#55606A}
 .lc{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .lc ul{list-style:none;margin:0;padding:0}
 .lc li{display:grid;grid-template-columns:12px minmax(0,11.5em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:.86rem}
@@ -182,8 +186,8 @@ section{padding:72px 0 8px}
 
 
 /* dashboard tabs and new panels */
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 -1px;position:relative;z-index:1}
-.tabs button{font:500 14.5px/1.2 var(--sans);padding:10px 14px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:#E8EDEA;color:var(--ink);cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 -1px;position:relative;z-index:1}
+.tabs button{font:500 13.5px/1.2 var(--sans);padding:10px 11px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:#E8EDEA;color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--surface);font-weight:600;color:var(--teal)}
 .tabs + .dash{border-top-left-radius:0}
 .ladder{list-style:none;margin:0;padding:0;counter-reset:l}
@@ -509,7 +513,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
 <section id="dashboard">
   <div class="wrap">
     <h2>Governance dashboard</h2>
-    <p class="section-intro">The next phase I designed on top of the pipeline, laid out the way my playbooks run a program: governance, plan and risks, fit-gap and dependencies, the go-live gate, then hypercare and benefits. Rules first, then alarms and escalation, then AI drafts a person confirms. Switch views with the tabs, and try the alarms.</p>
+    <p class="section-intro">The next phase I designed on top of the pipeline, laid out the way my playbooks run a program: governance, plan and risks, RAID, RACI and change control, fit-gap and dependencies, the go-live gate, then hypercare and benefits. Rules first, then alarms and escalation, then AI drafts a person confirms. Switch views with the tabs, and try the alarms.</p>
     <div class="status-strip">
       <span class="live">Running today: the weekly evidence report and pipeline above</span>
       <span class="proto">Prototype with sample data: this dashboard, its alarms and AI drafts</span>
@@ -518,6 +522,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <div class="tabs" role="tablist" aria-label="Dashboard views">
       <button role="tab" aria-selected="true" aria-controls="tab-gov" id="t-gov">Governance</button>
       <button role="tab" aria-selected="false" aria-controls="tab-plan" id="t-plan" tabindex="-1">Plan, risks and budget</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-ctl" id="t-ctl" tabindex="-1">RAID, RACI and change control</button>
       <button role="tab" aria-selected="false" aria-controls="tab-fit" id="t-fit" tabindex="-1">Fit-gap, dependencies and requirements</button>
       <button role="tab" aria-selected="false" aria-controls="tab-gate" id="t-gate" tabindex="-1">Go-live gate</button>
       <button role="tab" aria-selected="false" aria-controls="tab-care" id="t-care" tabindex="-1">Hypercare and benefits</button>
@@ -532,7 +537,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
         <div class="kpi ok"><b>81%</b><span>green milestones backed by evidence</span></div>
         <div class="kpi bad"><b id="kDecisions">3</b><span>decisions waiting more than 5 days</span></div>
         <div class="kpi bad"><b id="kEsc">2</b><span>open escalations</span></div>
-        <div class="kpi bad"><b id="kAlarms">8</b><span>alarms waiting for a person</span></div>
+        <div class="kpi bad"><b id="kAlarms">9</b><span>alarms waiting for a person</span></div>
       </div>
 
       <div class="dash-row">
@@ -552,6 +557,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
             <ul>
               <li><i class="r"></i><b>Risks and escalation</b><span>2 high risks; 1 escalation with the program manager</span><button data-go="t-plan">Open</button></li>
               <li><i class="a"></i><b>Budget</b><span>Forecast €4.3M against a €4.0M plan</span><button data-go="t-plan">Open</button></li>
+              <li><i class="a"></i><b>RAID, RACI and change control</b><span>3 RAID items red; CR-14 waiting 7 days; testing 18% over plan</span><button data-go="t-ctl">Open</button></li>
               <li><i class="a"></i><b>Fit-gap</b><span>8 requirements without a decision at Company 3</span><button data-go="t-fit">Open</button></li>
               <li><i class="r"></i><b>Dependencies</b><span>Critical path blocked at the interface build</span><button data-go="t-fit">Open</button></li>
               <li><i class="a"></i><b>Requirements to acceptance</b><span>1 of 4 accepted with evidence</span><button data-go="t-fit">Open</button></li>
@@ -571,6 +577,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
           <div class="alarm warn" data-p="C" data-k="kDecisions"><b>Gap without a decision.</b> Program C has no signed gap list, and baseline sign-off is in 4 days.<span class="who">Owner: solution lead. Each gap gets standard, configuration or custom.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm" data-p="A" data-k="kEsc"><b>Forecast over plan.</b> Program A forecasts €4.3M against a €4.0M plan, caught at 52% spent.<span class="who">Owner: PM A. Change request approved before the extra work starts.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm warn" data-p="D"><b>Hypercare exit at risk.</b> Program D still has 2 high incidents open, and the exit review is in 6 days.<span class="who">Owner: service manager. Close the problem records or extend hypercare.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm warn" data-p="A"><b>Effort over plan.</b> Testing used 71 of 60 planned days this month, and the next test cycle starts in 5 days.<span class="who">Owner: test lead. Re-plan the cycle or approve the extra effort.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
         </div>
       </div>
 
@@ -637,6 +644,82 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
       </div>
 
       <!-- ===== Fit-gap, dependencies and requirements ===== -->
+      <div class="tabpanel" role="tabpanel" id="tab-ctl" aria-labelledby="t-ctl" hidden>
+        <h3>RAID log</h3>
+        <p class="dash-sub">Risks, assumptions, issues and dependencies in one log. Each item has one owner, a status and a review date. The full risk register with trends is on the Plan tab. Sample data.</p>
+        <div class="scroll"><table class="dt clog">
+          <thead><tr><th>ID</th><th>Type</th><th>Item</th><th>Owner</th><th>Status</th><th>Next review</th></tr></thead>
+          <tbody>
+            <tr><td><b>R-01</b></td><td>Risk</td><td>Interface build supplier 6 days late<small>Program A, Company 3</small></td><td>PM A</td><td><span class="tag red">High, worsening</span></td><td>Friday</td></tr>
+            <tr><td><b>R-03</b></td><td>Risk</td><td>Cut-over overlaps a business-cycle freeze<small>Program A, wave 2</small></td><td>Operations lead</td><td><span class="tag amber">High, stable</span></td><td>Next delivery review</td></tr>
+            <tr><td><b>A-02</b></td><td>Assumption</td><td>Source data owners are available 2 days a week during migration</td><td>Data lead</td><td><span class="tag green">Holding</span></td><td>Monthly</td></tr>
+            <tr><td><b>A-05</b></td><td>Assumption</td><td>Package B test environment is ready before test cycle 2</td><td>Package B vendor</td><td><span class="tag amber">Not yet confirmed</span></td><td>In 3 days</td></tr>
+            <tr><td><b>I-08</b></td><td>Issue</td><td>Testing is 18% over planned effort this month</td><td>Test lead</td><td><span class="tag amber">Open, re-plan due</span></td><td>Friday</td></tr>
+            <tr><td><b>I-11</b></td><td>Issue</td><td>No update from Program C for 9 days</td><td>PM C</td><td><span class="tag red">Escalated to level 2</span></td><td>Tomorrow</td></tr>
+            <tr><td><b>D-04</b></td><td>Dependency</td><td>Partner link test needs a supplier delivery<small>Program B</small></td><td>Supplier</td><td><span class="tag red">6 days late</span></td><td>Daily</td></tr>
+            <tr><td><b>D-06</b></td><td>Dependency</td><td>Pipeline rework (CR-14) is needed before the Company 3 test<small>Program C</small></td><td>Package B vendor</td><td><span class="tag amber">Waiting for change board</span></td><td>Next change board</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 style="margin-top:18px">RACI for the main deliverables</h3>
+        <p class="dash-sub">One accountable person per row, agreed in the charter and baselined with the plan. R: responsible, A: accountable, C: consulted, I: informed. Sample data.</p>
+        <div class="scroll"><table class="dt raci">
+          <thead><tr><th>Deliverable</th><th>Sponsor</th><th>Program manager</th><th>Package A vendor</th><th>Package B vendor (data platform)</th><th>Test lead</th><th>Support team</th></tr></thead>
+          <tbody>
+            <tr><td><b>Charter and delivery plan</b></td><td><span class="ra ra-A">A</span></td><td><span class="ra ra-R">R</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-I">I</span></td></tr>
+            <tr><td><b>Integrated plan and dependency log</b></td><td><span class="ra ra-I">I</span></td><td><span class="ra ra-A">A</span></td><td><span class="ra ra-R">R</span></td><td><span class="ra ra-R">R</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-I">I</span></td></tr>
+            <tr><td><b>Change requests above threshold</b></td><td><span class="ra ra-A">A</span></td><td><span class="ra ra-R">R</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-I">I</span></td></tr>
+            <tr><td><b>Phase-gate pack</b></td><td><span class="ra ra-A">A</span></td><td><span class="ra ra-R">R</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-R">R</span></td><td><span class="ra ra-I">I</span></td></tr>
+            <tr><td><b>Cut-over plan and rollback</b></td><td><span class="ra ra-I">I</span></td><td><span class="ra ra-A">A</span></td><td><span class="ra ra-R">R</span></td><td><span class="ra ra-R">R</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-C">C</span></td></tr>
+            <tr><td><b>Transition acceptance to support</b></td><td><span class="ra ra-I">I</span></td><td><span class="ra ra-R">R</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-C">C</span></td><td><span class="ra ra-I">I</span></td><td><span class="ra ra-A">A</span></td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="dash-row" style="margin-top:18px">
+          <div class="panel">
+            <h3>Governance calendar</h3>
+            <p class="dash-sub">Each forum has a cadence, a membership and a type of decision it may take. Sample data.</p>
+            <div class="scroll"><table class="dt">
+              <thead><tr><th>Forum</th><th>When</th><th>Who</th><th>Decides</th></tr></thead>
+              <tbody>
+                <tr><td><b>Workstream stand-up</b></td><td>Daily, 15 min</td><td>Workstream leads</td><td>Blockers and their owners</td></tr>
+                <tr><td><b>Delivery review</b></td><td>Weekly</td><td>Program manager, vendor leads, test lead</td><td>Plan, RAID, dependencies, status report</td></tr>
+                <tr><td><b>Change board</b></td><td>Every two weeks</td><td>Program manager, vendor commercial leads, sponsor's delegate</td><td>Changes within the agreed threshold</td></tr>
+                <tr><td><b>Steering committee</b></td><td>Monthly</td><td>Sponsor, business owners, vendors</td><td>Gates, budget, escalations above threshold</td></tr>
+                <tr><td><b>Phase-gate review</b></td><td>At each gate</td><td>Gate owner, program manager, test lead, support</td><td>Go or no-go against the criteria</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div class="panel">
+            <h3>Effort: planned against actual</h3>
+            <p class="dash-sub">Person-days this month, per workstream. Sample data.</p>
+            <div class="scroll"><table class="dt">
+              <thead><tr><th>Workstream</th><th>Planned</th><th>Actual</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><b>Package A build</b></td><td>120</td><td>134</td><td><span class="tag amber">+12%</span></td></tr>
+                <tr><td><b>Package B data platform</b></td><td>80</td><td>76</td><td><span class="tag green">On plan</span></td></tr>
+                <tr><td><b>Testing</b></td><td>60</td><td>71</td><td><span class="tag red">+18%</span></td></tr>
+                <tr><td><b>Cut-over preparation</b></td><td>30</td><td>22</td><td><span class="tag amber">Behind</span></td></tr>
+                <tr><td><b>Support onboarding</b></td><td>20</td><td>12</td><td><span class="tag amber">Behind</span></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:18px">Decision and change log</h3>
+        <p class="dash-sub">Every change is priced per work package before approval. Nothing is built before it is approved. Sample data.</p>
+        <div class="scroll"><table class="dt clog">
+          <thead><tr><th>ID</th><th>Item</th><th>Work package</th><th>Cost</th><th>Schedule</th><th>Approver</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>CR-07</b></td><td>Add a store-level stock feed</td><td>Package A, vendor</td><td>+€38k</td><td>+6 days</td><td>Steering committee</td><td><span class="tag green">Approved</span></td></tr>
+            <tr><td><b>CR-09</b></td><td>Extra test cycle for interfaces</td><td>Package B, data platform</td><td>+€12k</td><td>None</td><td>Change board</td><td><span class="tag green">Approved</span></td></tr>
+            <tr><td><b>CR-11</b></td><td>Custom report to replace a standard one</td><td>Package A, vendor</td><td>+€22k</td><td>+4 days</td><td>Change board</td><td><span class="tag red">Rejected</span><small>Standard report configured instead</small></td></tr>
+            <tr><td><b>DEC-14</b></td><td>Company 3 moves to wave 3</td><td>Both packages</td><td>€0</td><td>+3 weeks for Company 3</td><td>Steering committee</td><td><span class="tag green">Decided</span></td></tr>
+            <tr><td><b>CR-14</b></td><td>Pipeline rework after a source system change<small>Program C</small></td><td>Package B, data platform</td><td>+€17k</td><td>+5 days</td><td>Change board</td><td><span class="tag amber">Waiting 7 days</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
       <div class="tabpanel" role="tabpanel" id="tab-fit" aria-labelledby="t-fit" hidden>
         <div class="dash-row">
           <div class="panel">
