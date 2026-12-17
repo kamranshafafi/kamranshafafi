@@ -537,7 +537,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
         <div class="kpi ok"><b>81%</b><span>green milestones backed by evidence</span></div>
         <div class="kpi bad"><b id="kDecisions">3</b><span>decisions waiting more than 5 days</span></div>
         <div class="kpi bad"><b id="kEsc">2</b><span>open escalations</span></div>
-        <div class="kpi bad"><b id="kAlarms">9</b><span>alarms waiting for a person</span></div>
+        <div class="kpi bad"><b id="kAlarms">10</b><span>alarms waiting for a person</span></div>
       </div>
 
       <div class="dash-row">
@@ -572,9 +572,10 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
           <div class="alarm" data-p="A" data-k="kEsc"><b>Green without evidence.</b> Program A reports go-live ready; the interface test is not found.<span class="who">Owner: PM A. Add the test before go/no-go.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm" data-p="B" data-k="kEsc"><b>Dependency at risk.</b> Program B's partner link test depends on a supplier delivery, now 6 days late.<span class="who">Owner: PM B. Escalate to the program manager.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm warn" data-p="B" data-k="kOverdue"><b>Action without owner.</b> "Confirm the reconciliation report format" was agreed in Tuesday's minutes; no owner after 2 days.<span class="who">Suggested owner taken from the minutes.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
-          <div class="alarm warn" data-p="C" data-k="kDecisions"><b>Decision waiting.</b> Change request CR-14 has waited 7 days.<span class="who">Escalate to the director if not decided by Friday.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm warn" data-p="C" data-k="kDecisions"><b>Decision waiting.</b> Change request CR-14 has waited 7 days.<span class="who">Now with the program manager (level 3); goes to the steering committee if not decided by Friday.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm warn" data-p="C"><b>Silence.</b> No update from Program C for 9 days.<span class="who">Ask PM C for status with evidence.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm warn" data-p="C" data-k="kDecisions"><b>Gap without a decision.</b> Program C has no signed gap list, and baseline sign-off is in 4 days.<span class="who">Owner: solution lead. Each gap gets standard, configuration or custom.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
+          <div class="alarm" data-p="A" data-k="kDecisions"><b>Decision overdue.</b> Company 3 has not decided the legacy customer code format. It was due last Friday, and the custom route costs €21k and 6 days.<span class="who">Owner: Company 3 IT manager. Escalated to the program manager (level 3).</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm" data-p="A" data-k="kEsc"><b>Forecast over plan.</b> Program A forecasts €4.3M against a €4.0M plan, caught at 52% spent.<span class="who">Owner: PM A. Change request approved before the extra work starts.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm warn" data-p="D"><b>Hypercare exit at risk.</b> Program D still has 2 high incidents open, and the exit review is in 6 days.<span class="who">Owner: service manager. Close the problem records or extend hypercare.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
           <div class="alarm warn" data-p="A"><b>Effort over plan.</b> Testing used 71 of 60 planned days this month, and the next test cycle starts in 5 days.<span class="who">Owner: test lead. Re-plan the cycle or approve the extra effort.</span><div class="acts"><button class="confirm">Confirm</button><button class="dismiss">Dismiss</button></div></div>
@@ -625,8 +626,8 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
             <p class="dash-sub">Each level receives the evidence and a decision to make, not a complaint.</p>
             <ol class="ladder">
               <li><b>Level 1: owner</b><span>Fixes it within 2 working days.</span></li>
-              <li><b>Level 2: project manager</b><span>Not fixed in 2 days, or needs another team.</span></li>
-              <li><b>Level 3: program manager</b><span>Threatens a milestone, or open for more than 5 days.</span></li>
+              <li><b>Level 2: project manager</b><span>Not fixed in 2 working days, or needs another team.</span></li>
+              <li><b>Level 3: program manager</b><span>Threatens a milestone, or open for more than 5 working days.</span></li>
               <li><b>Level 4: steering committee</b><span>Threatens a gate, the budget or another company.</span></li>
             </ol>
           </div>
