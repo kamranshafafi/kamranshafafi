@@ -500,8 +500,8 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
     <ol class="flow">
       <li><span class="n">Step 1</span><h3>Sources</h3><p>Emails and threads, meeting minutes and notes, partner reports and deliverables.</p></li>
       <li><span class="n">Step 2</span><h3>Collect</h3><p>Python gathers the week's material per program, using only data partners already share, as agreed in writing.</p></li>
-      <li class="ai"><span class="n">Step 3</span><h3>Extract</h3><p>A language model pulls out actions, owners, due dates, decisions, status claims and dependencies between partners.</p></li>
-      <li class="ai"><span class="n">Step 4</span><h3>Check</h3><p>Every "done" must point to a document, a test result or a signed deliverable. Every action needs one owner and a date.</p></li>
+      <li class="ai"><span class="n">Step 3</span><h3>Extract</h3><p>An LLM agent pulls out actions, owners, due dates, decisions, status claims and dependencies between partners.</p></li>
+      <li class="ai"><span class="n">Step 4</span><h3>Check</h3><p>The agent verifies each claim with tool calls: it searches project documents, looks up records through databases and APIs, and runs code checks. Every "done" must point to a document, a test result or a signed deliverable. Every action needs one owner and a date.</p></li>
       <li class="out"><span class="n">Step 5</span><h3>Draft</h3><p>Weekly status, the action list with owners and dates, and the mismatches: green without evidence, dependencies nobody tracks.</p></li>
       <li class="me"><span class="n">Step 6</span><h3>Decide</h3><p>I review everything before it goes out, name owners, add tests and raise risks at the steering meeting.</p></li>
     </ol>
@@ -875,7 +875,7 @@ footer .wrap{padding-top:22px;padding-bottom:22px}
       <div class="work-meta"><span class="kind">Applied AI</span><span class="scale">Reporting across 30+ organizations</span></div>
       <div class="work-body">
         <h3>An AI pipeline that checks reported progress against evidence</h3>
-        <p>Status reporting across thirty organizations took days and still missed things. I built a pipeline in Python over commercial and self-hosted language models that reads partner reports, meeting records and correspondence, drafts the weekly status, extracts actions with owners and dates, and flags progress that has nothing supporting it.</p>
+        <p>Status reporting across thirty organizations took days and still missed things. I built an agentic pipeline: LLM agents in my own Python orchestration, over commercial and self-hosted models, with retrieval and tool calls. It reads partner reports, meeting records and correspondence, drafts the weekly status, extracts actions with owners and dates, and flags progress that has nothing supporting it.</p>
         <details>
           <summary>My part, method and stack</summary>
           <p>It runs with a second model as judge, human review before anything is used, and a fallback when confidence is low. When an upstream model update silently changed the output, I pinned the version and added an evaluation gate before any future switch. It has caught an item reported on track with no evidence behind it, and an untracked dependency between two organizations.</p>
